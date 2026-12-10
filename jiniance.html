@@ -1,0 +1,1314 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>银蔷薇花房 · 杜塞尔公国纪事</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500&display=swap">
+<style>
+:root{
+  --wine:#4a222a;
+  --wine-deep:#2b1116;
+  --wine-soft:#6b3239;
+  --paper:#f4e9d6;
+  --paper-2:#eadfc9;
+  --paper-3:#e0d1b6;
+  --ink:#2a211d;
+  --ink-soft:#5b4c44;
+  --gold:#c8a35a;
+  --gold-l:#e9d19a;
+  --chien:#b5566a;
+  --baiyu:#a9c3cb;
+  --serif:'Noto Serif SC','Songti SC','SimSun',serif;
+  --sans:'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--wine-deep);
+  color:var(--paper);
+  font-family:var(--serif);
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+body::after{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:90;opacity:.055;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+a{color:inherit;text-decoration:none}
+img{display:block}
+::selection{background:rgba(200,163,90,.35);color:#fff}
+
+/* ================= 顶部导航 ================= */
+.gnb{
+  position:sticky;top:0;z-index:60;height:66px;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 clamp(18px,4vw,52px);
+  background:linear-gradient(180deg,rgba(31,12,16,.96),rgba(31,12,16,.78));
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid rgba(200,163,90,.22);
+}
+.gnb-brand{display:flex;align-items:center;gap:12px}
+.gnb-seal{
+  width:26px;height:26px;border:1px solid var(--gold);position:relative;
+  display:grid;place-items:center;transform:rotate(45deg);
+}
+.gnb-seal span{transform:rotate(-45deg);font-size:12px;color:var(--gold-l);line-height:1}
+.gnb-name{font-size:15px;letter-spacing:.32em;color:var(--paper)}
+.gnb-name em{font-style:normal;font-size:9px;letter-spacing:.22em;color:rgba(233,209,154,.55);margin-left:8px;font-family:var(--sans)}
+.gnb-menu{display:flex;align-items:center;gap:clamp(10px,2vw,30px)}
+.gnb-menu a{
+  position:relative;font-size:13px;letter-spacing:.22em;color:rgba(244,233,214,.72);
+  padding:6px 0;transition:color .3s var(--sans);font-family:var(--sans);
+}
+.gnb-menu a::after{
+  content:"";position:absolute;left:50%;bottom:0;width:0;height:1px;background:var(--gold);
+  transform:translateX(-50%);transition:width .35s ease;
+}
+.gnb-menu a:hover{color:var(--gold-l)}
+.gnb-menu a:hover::after{width:100%}
+
+/* ================= 通用版心 ================= */
+.wrap{max-width:1220px;margin:0 auto;padding:0 clamp(20px,4vw,52px)}
+section{position:relative}
+.sec-head{margin-bottom:clamp(38px,5vw,64px);position:relative}
+.sec-index{
+  display:flex;align-items:center;gap:14px;margin-bottom:18px;
+  font-family:var(--sans);font-size:11px;letter-spacing:.42em;color:var(--gold);
+}
+.sec-index::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(200,163,90,.55),transparent);max-width:220px}
+.sec-title{
+  font-size:clamp(30px,4.4vw,52px);font-weight:700;letter-spacing:.16em;
+  color:var(--paper);line-height:1.25;
+}
+.sec-sub{margin-top:14px;font-size:13px;letter-spacing:.2em;color:rgba(244,233,214,.5);font-family:var(--sans)}
+.sec-head.light .sec-title{color:var(--ink)}
+.sec-head.light .sec-sub{color:rgba(42,33,29,.55)}
+.sec-head.light .sec-index{color:#a8823c}
+.sec-head.light .sec-index::after{background:linear-gradient(90deg,rgba(168,130,60,.5),transparent)}
+
+.reveal{opacity:1}
+.reveal.in{opacity:1}
+
+/* ================= 一、封面 ================= */
+.cover{
+  min-height:100vh;display:flex;align-items:center;overflow:hidden;
+  background:
+    radial-gradient(ellipse 70% 60% at 68% 42%,rgba(140,72,72,.55),transparent 60%),
+    radial-gradient(ellipse at 50% 120%,rgba(20,6,8,.9),transparent 60%),
+    linear-gradient(170deg,#5c2b31 0%,#44202a 42%,#2b1116 100%);
+}
+.cover::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:repeating-linear-gradient(90deg,rgba(0,0,0,.16) 0 1px,transparent 1px 96px);
+  opacity:.5;
+}
+.cover::after{
+  content:"";position:absolute;left:0;right:0;bottom:0;height:76px;pointer-events:none;z-index:2;
+  background:linear-gradient(180deg,rgba(24,8,10,0),rgba(20,6,8,.55) 42%,rgba(14,4,6,.92)),
+             repeating-linear-gradient(90deg,rgba(0,0,0,.28) 0 2px,transparent 2px 132px);
+  border-top:1px solid rgba(200,163,90,.28);
+}
+.cover-inner{position:relative;z-index:3;width:100%;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:clamp(20px,4vw,70px);padding:clamp(90px,10vh,130px) clamp(20px,4vw,52px) clamp(60px,8vh,90px)}
+.cover-inner>*{min-width:0}
+.cover-text{max-width:560px}
+.cover-kicker{
+  display:inline-flex;align-items:center;gap:10px;margin-bottom:26px;
+  font-family:var(--sans);font-size:10px;letter-spacing:.4em;color:rgba(233,209,154,.75);
+}
+.cover-kicker i{display:block;width:34px;height:1px;background:var(--gold);font-style:normal}
+.cover-title{
+  font-size:clamp(46px,7.2vw,96px);font-weight:900;line-height:1.06;letter-spacing:.12em;
+  color:#fbf3e3;
+  text-shadow:0 2px 0 rgba(90,42,49,.5),0 22px 48px rgba(0,0,0,.55);
+}
+.cover-title span{display:block}
+.cover-title .line2{color:var(--gold-l)}
+.cover-rule{width:76px;height:1px;background:linear-gradient(90deg,var(--gold),transparent);margin:30px 0 24px}
+.cover-desc{font-size:15px;line-height:2.1;color:rgba(244,233,214,.78);letter-spacing:.08em;max-width:400px}
+.cover-quote{margin-top:26px;font-size:13px;color:rgba(244,233,214,.5);letter-spacing:.1em;line-height:1.9}
+.cover-quote b{font-weight:400;color:rgba(233,209,154,.8)}
+.cover-actions{display:flex;align-items:center;gap:18px;margin-top:40px;flex-wrap:wrap}
+.btn-gold{
+  display:inline-flex;align-items:center;gap:12px;padding:13px 30px;
+  border:1px solid rgba(200,163,90,.6);color:var(--gold-l);
+  font-family:var(--sans);font-size:12px;letter-spacing:.28em;
+  background:linear-gradient(180deg,rgba(200,163,90,.12),rgba(200,163,90,.03));
+  transition:.4s ease;position:relative;overflow:hidden;
+}
+.btn-gold::after{content:"";position:absolute;inset:0;background:linear-gradient(120deg,transparent 30%,rgba(255,255,255,.22),transparent 70%);transform:translateX(-120%);transition:transform .8s ease}
+.btn-gold:hover{border-color:var(--gold-l);color:#fff8e8;box-shadow:0 0 24px rgba(200,163,90,.25)}
+.btn-gold:hover::after{transform:translateX(120%)}
+.btn-ghost{
+  font-family:var(--sans);font-size:12px;letter-spacing:.26em;color:rgba(244,233,214,.62);
+  border-bottom:1px solid rgba(244,233,214,.25);padding-bottom:6px;transition:.3s;
+}
+.btn-ghost:hover{color:var(--gold-l);border-color:var(--gold)}
+
+/* 封面画框 */
+.cover-frame{
+  position:relative;justify-self:center;width:min(430px,86%);
+  aspect-ratio:3/3.9;
+  padding:16px;
+  background:linear-gradient(150deg,#8a6234,#c9a35c 42%,#7b5328 100%);
+  box-shadow:0 40px 90px rgba(0,0,0,.6),inset 0 0 0 1px rgba(255,240,200,.35);
+  transform:rotate(1.2deg);
+}
+.cover-frame::before{
+  content:"";position:absolute;inset:16px;border:1px solid rgba(60,30,20,.45);pointer-events:none;z-index:4;
+}
+.cover-frame-inner{position:relative;height:100%;overflow:hidden;background:#2a1a1a}
+.cover-frame-inner img{
+  width:100%;height:100%;object-fit:cover;
+  filter:sepia(.34) saturate(.82) contrast(1.06) brightness(.9);
+}
+.cover-frame-inner::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(60,22,28,.32),rgba(40,12,18,.12) 42%,rgba(24,8,12,.72));
+}
+.cover-frame-cap{
+  position:absolute;left:0;right:0;bottom:26px;z-index:5;text-align:center;
+  font-family:var(--sans);font-size:10px;letter-spacing:.4em;color:rgba(255,244,222,.82);
+}
+.cover-frame-cap b{display:block;font-family:var(--serif);font-size:19px;letter-spacing:.3em;margin-bottom:8px;color:#fff6e4}
+/* 墙面小画框 */
+.wall-frame{position:absolute;border:6px solid;border-image:linear-gradient(150deg,#8a6234,#c9a35c,#6d4823) 1;background:#3a1c22;opacity:.85;z-index:1}
+.wf1{width:150px;height:190px;left:4%;top:14%;transform:rotate(-2deg)}
+.wf2{width:118px;height:96px;right:6%;top:10%;transform:rotate(1.6deg)}
+.wf3{width:96px;height:126px;right:13%;bottom:9%;transform:rotate(-1.4deg)}
+.wf4{width:130px;height:100px;left:9%;bottom:12%;transform:rotate(1deg)}
+.wall-frame i{position:absolute;inset:8px;background:linear-gradient(150deg,rgba(200,163,90,.09),rgba(255,255,255,.03));border:1px solid rgba(200,163,90,.2)}
+.cover-scroll{
+  position:absolute;left:50%;bottom:26px;transform:translateX(-50%);z-index:4;
+  display:flex;flex-direction:column;align-items:center;gap:10px;
+  font-family:var(--sans);font-size:9px;letter-spacing:.42em;color:rgba(233,209,154,.6);
+}
+.cover-scroll span{display:block;width:1px;height:46px;background:linear-gradient(180deg,var(--gold),transparent);animation:drop 2.4s ease-in-out infinite}
+@keyframes drop{0%,100%{opacity:.25;transform:scaleY(.5);transform-origin:top}50%{opacity:1;transform:scaleY(1);transform-origin:top}}
+
+/* ================= 二、书廊 ================= */
+.hall{padding:clamp(80px,11vh,130px) 0 clamp(90px,12vh,140px);background:linear-gradient(180deg,#2b1116,#3a1a1f 40%,#2b1116)}
+.hall-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,2vw,26px)}
+.hall-card{
+  position:relative;aspect-ratio:3/4;padding:30px 26px 24px;display:flex;flex-direction:column;
+  background:linear-gradient(158deg,#2f4a68 0%,#22364d 52%,#1a2a3c 100%);
+  border:1px solid rgba(200,163,90,.42);
+  box-shadow:0 18px 38px rgba(0,0,0,.42),inset 0 0 60px rgba(0,0,0,.28);
+  transition:transform .55s cubic-bezier(.22,.7,.2,1),box-shadow .55s,border-color .55s;
+  overflow:hidden;cursor:pointer;
+}
+.hall-card::before{
+  content:"";position:absolute;inset:9px;border:1px solid rgba(200,163,90,.24);pointer-events:none;z-index:4;
+}
+.hall-card::after{
+  content:"";position:absolute;top:0;left:-60%;width:45%;height:100%;
+  background:linear-gradient(100deg,transparent,rgba(255,240,210,.14),transparent);
+  transform:skewX(-12deg);transition:left .9s ease;
+}
+.hall-card:hover{transform:translateY(-10px);border-color:rgba(233,209,154,.85);box-shadow:0 30px 60px rgba(0,0,0,.55),0 0 40px rgba(200,163,90,.16)}
+.hall-card:hover::after{left:120%}
+.hall-thumb{
+  width:56%;height:31%;border:6px solid #f1e9d7;border-radius:2px;
+  position:relative;overflow:hidden;margin-bottom:auto;z-index:2;
+  box-shadow:0 8px 20px rgba(0,0,0,.38);
+  background:radial-gradient(circle at 50% 60%,rgba(200,163,90,.16),transparent 68%),linear-gradient(160deg,#16283a,#0e1a26);
+}
+.hall-thumb img{width:100%;height:100%;object-fit:cover;object-position:top center;filter:sepia(.2) saturate(.9) brightness(.92)}
+.hall-thumb::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 26px rgba(0,0,0,.4)}
+.hall-no{
+  position:absolute;top:16px;right:18px;font-family:var(--serif);font-size:12px;
+  letter-spacing:.2em;color:rgba(233,209,154,.7);z-index:3;
+}
+.hall-body{position:relative;z-index:2;width:100%;text-align:center;margin:auto 0 4px}
+.hall-cat{font-family:var(--sans);font-size:8.5px;letter-spacing:.34em;color:rgba(233,209,154,.6);display:block;margin-bottom:10px}
+.hall-name{font-size:clamp(20px,2.1vw,25px);font-weight:600;letter-spacing:.3em;color:#f6eddc;display:block}
+.hall-en{display:block;margin-top:10px;font-family:var(--sans);font-size:8px;letter-spacing:.24em;color:rgba(244,233,214,.34);line-height:1.8}
+.hall-go{
+  position:relative;z-index:2;display:block;text-align:center;font-family:var(--sans);font-size:10px;
+  letter-spacing:.24em;color:rgba(233,209,154,.5);transition:.4s;padding-top:10px;
+  border-top:1px solid rgba(200,163,90,.16);
+}
+.hall-card:hover .hall-go{color:var(--gold-l)}
+
+/* ================= 三、人物档案 ================= */
+.people{padding:clamp(80px,11vh,130px) 0;background:linear-gradient(180deg,#2b1116,#381820 55%,#2b1116)}
+.chr-tabs{display:flex;gap:6px;margin-bottom:clamp(26px,4vw,44px);border-bottom:1px solid rgba(200,163,90,.2)}
+.chr-tab{
+  appearance:none;background:none;border:0;cursor:pointer;color:rgba(244,233,214,.5);
+  font-family:var(--serif);font-size:15px;letter-spacing:.26em;padding:14px 26px 14px 0;
+  position:relative;transition:.35s;
+}
+.chr-tab em{font-style:normal;font-family:var(--sans);font-size:9px;letter-spacing:.22em;margin-left:10px;opacity:.6}
+.chr-tab::after{content:"";position:absolute;left:0;bottom:-1px;height:1px;width:0;background:var(--gold);transition:width .45s ease}
+.chr-tab.on{color:var(--gold-l)}
+.chr-tab.on::after{width:100%}
+.chr-panel{display:none}
+.chr-panel.on{display:block}
+.chr-stage{display:grid;grid-template-columns:.88fr 1.12fr;gap:clamp(22px,4vw,56px);align-items:stretch}
+.portrait{
+  position:relative;background:linear-gradient(170deg,#f6ecd8,#e6d7bb);
+  border:1px solid rgba(200,163,90,.5);padding:14px;
+  box-shadow:0 26px 60px rgba(0,0,0,.5);
+  display:flex;align-items:flex-end;justify-content:center;overflow:hidden;
+}
+.portrait::before{content:"";position:absolute;inset:14px;border:1px solid rgba(120,90,50,.22);pointer-events:none;z-index:3}
+.portrait img{
+  width:100%;height:100%;object-fit:contain;object-position:bottom center;
+  mix-blend-mode:multiply;filter:contrast(1.04) sepia(.12);
+}
+.portrait-tag{
+  position:absolute;z-index:4;left:0;bottom:0;padding:10px 18px;
+  background:rgba(43,17,22,.82);color:rgba(233,209,154,.85);
+  font-family:var(--sans);font-size:9px;letter-spacing:.3em;
+}
+.portrait-empty{
+  position:absolute;inset:14px;display:grid;place-items:center;text-align:center;
+  background:
+    radial-gradient(circle at 50% 46%,rgba(200,163,90,.14),transparent 62%),
+    repeating-linear-gradient(45deg,rgba(168,130,60,.07) 0 1px,transparent 1px 12px);
+}
+.portrait-empty .pe-in{position:relative;z-index:2}
+.portrait-empty .pe-mark{font-size:34px;color:rgba(168,130,60,.55);letter-spacing:.2em;display:block;margin-bottom:16px}
+.portrait-empty .pe-txt{font-family:var(--sans);font-size:11px;letter-spacing:.34em;color:rgba(90,70,52,.65);line-height:2.1}
+.chr-sheet{
+  background:linear-gradient(170deg,#f7eeda,#efe2c8);
+  color:var(--ink);padding:clamp(26px,3.4vw,44px);
+  border:1px solid rgba(200,163,90,.45);position:relative;
+  box-shadow:0 26px 60px rgba(0,0,0,.45);
+}
+.chr-sheet::before{content:"";position:absolute;inset:10px;border:1px solid rgba(168,130,60,.2);pointer-events:none}
+.chr-sheet-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding-bottom:20px;border-bottom:1px solid rgba(120,90,50,.22);margin-bottom:22px}
+.chr-role{font-family:var(--sans);font-size:10px;letter-spacing:.3em;color:#a8823c;display:block;margin-bottom:10px}
+.chr-name{font-size:clamp(28px,3.4vw,40px);font-weight:700;letter-spacing:.18em;line-height:1.1}
+.chr-name-en{display:block;font-family:var(--sans);font-size:9px;letter-spacing:.28em;color:rgba(42,33,29,.4);margin-top:8px}
+.chr-seal{
+  flex:none;width:56px;height:56px;border:1px solid rgba(181,86,106,.55);color:#b5566a;
+  display:grid;place-items:center;font-size:9px;letter-spacing:.12em;line-height:1.3;text-align:center;
+  font-family:var(--sans);transform:rotate(-3deg);background:rgba(181,86,106,.05);
+}
+.chr-sheet.baiyu .chr-seal{border-color:rgba(110,150,165,.6);color:#5f8c9a;background:rgba(110,150,165,.06)}
+.chr-basic{display:grid;grid-template-columns:repeat(2,1fr);gap:12px 24px;margin-bottom:26px}
+.chr-basic div{display:flex;gap:12px;font-size:13px;line-height:1.7;border-bottom:1px dotted rgba(120,90,50,.22);padding-bottom:8px}
+.chr-basic dt{flex:none;color:#a8823c;letter-spacing:.14em;font-family:var(--sans);font-size:11px;padding-top:3px}
+.chr-basic dd{color:var(--ink);letter-spacing:.04em}
+.chr-cols{display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,2.4vw,30px);margin-bottom:24px}
+.chr-block h4{
+  font-size:12px;letter-spacing:.28em;color:#a8823c;font-weight:600;margin-bottom:12px;
+  display:flex;align-items:center;gap:10px;
+}
+.chr-block h4::after{content:"";flex:1;height:1px;background:rgba(168,130,60,.3)}
+.chr-block ul{list-style:none}
+.chr-block li{position:relative;padding-left:14px;font-size:12.5px;line-height:1.95;color:var(--ink-soft);letter-spacing:.02em;margin-bottom:4px}
+.chr-block li::before{content:"";position:absolute;left:0;top:11px;width:4px;height:4px;border:1px solid rgba(168,130,60,.7);transform:rotate(45deg)}
+.chr-quote{
+  position:relative;margin-top:6px;padding:20px 24px 20px 46px;
+  background:rgba(168,130,60,.08);border-left:2px solid rgba(200,163,90,.6);
+  font-size:13.5px;line-height:2;color:#6a5443;letter-spacing:.04em;
+}
+.chr-quote::before{
+  content:"“";position:absolute;left:14px;top:6px;font-size:36px;color:rgba(168,130,60,.45);line-height:1;
+}
+
+/* ================= 四、世界观 ================= */
+.world{padding:clamp(80px,11vh,130px) 0;background:linear-gradient(180deg,#2b1116,#341820 50%,#2b1116)}
+.world-group{margin-bottom:clamp(28px,4vw,44px)}
+.world-group:last-child{margin-bottom:0}
+.wg-head{display:flex;align-items:center;gap:16px;margin-bottom:20px}
+.wg-no{font-family:var(--serif);font-size:13px;letter-spacing:.2em;color:var(--gold);flex:none}
+.wg-name{font-size:17px;letter-spacing:.3em;color:var(--paper);white-space:nowrap}
+.wg-head i{flex:1;height:1px;background:linear-gradient(90deg,rgba(200,163,90,.35),transparent);font-style:normal}
+.wg-count{font-family:var(--sans);font-size:10px;letter-spacing:.2em;color:rgba(233,209,154,.4);flex:none}
+.wg-chips{display:flex;flex-wrap:wrap;gap:12px}
+.chip{
+  padding:12px 22px;border:1px solid rgba(200,163,90,.3);background:rgba(244,233,214,.03);
+  font-family:var(--sans);font-size:12.5px;letter-spacing:.16em;color:rgba(244,233,214,.82);
+  cursor:pointer;transition:.38s ease;position:relative;
+}
+.chip:hover{background:rgba(200,163,90,.16);border-color:rgba(233,209,154,.8);color:#fff7e6;transform:translateY(-2px)}
+
+/* ================= 五、服设藏馆 ================= */
+.outfit{padding:clamp(80px,11vh,130px) 0;background:linear-gradient(180deg,#2b1116,#3a1a22 46%,#2b1116)}
+.of-subhead{display:flex;align-items:baseline;gap:18px;margin:0 0 22px}
+.of-subhead .zh{font-size:20px;letter-spacing:.26em;color:var(--paper)}
+.of-subhead .en{font-family:var(--sans);font-size:9px;letter-spacing:.3em;color:rgba(200,163,90,.6)}
+.of-subhead i{flex:1;height:1px;background:linear-gradient(90deg,rgba(200,163,90,.28),transparent);font-style:normal}
+.of-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,1.8vw,22px);margin-bottom:clamp(46px,6vw,74px)}
+.of-card{
+  position:relative;aspect-ratio:3/3.8;overflow:hidden;cursor:pointer;
+  border:1px solid rgba(200,163,90,.3);
+  background:linear-gradient(165deg,#4a2430,#341822 60%,#25121a);
+  transition:transform .55s cubic-bezier(.22,.7,.2,1),box-shadow .55s,border-color .5s;
+}
+.of-card:nth-child(2n){background:linear-gradient(165deg,#2a3b47,#1d2a33 60%,#16202a)}
+.of-card::before{
+  content:"";position:absolute;inset:0;
+  background:
+    radial-gradient(circle at 50% 30%,rgba(200,163,90,.12),transparent 62%),
+    repeating-linear-gradient(60deg,rgba(255,240,210,.035) 0 1px,transparent 1px 14px);
+}
+.of-card:hover{transform:translateY(-8px);border-color:rgba(233,209,154,.75);box-shadow:0 26px 54px rgba(0,0,0,.55)}
+.of-card .of-img{position:absolute;inset:0;overflow:hidden}
+.of-card .of-img img{width:100%;height:100%;object-fit:cover;object-position:top center;filter:sepia(.15) brightness(.94)}
+.of-card .of-img::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 30%,rgba(24,8,12,.92))}
+.of-card .of-body{position:absolute;left:0;right:0;bottom:0;padding:22px 22px 24px;z-index:3}
+.of-plate{
+  position:absolute;top:0;left:0;right:0;height:64%;z-index:2;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;
+}
+.of-plate-name{
+  writing-mode:vertical-rl;font-size:15px;letter-spacing:.42em;line-height:1.9;
+  color:rgba(233,209,154,.62);padding:20px 12px;
+  border-left:1px solid rgba(200,163,90,.22);border-right:1px solid rgba(200,163,90,.22);
+}
+.of-plate-mark{font-size:10px;color:rgba(200,163,90,.45);letter-spacing:.2em}
+.of-tag{
+  display:inline-block;font-family:var(--sans);font-size:9px;letter-spacing:.3em;
+  color:var(--gold-l);border:1px solid rgba(200,163,90,.5);padding:4px 10px;margin-bottom:12px;
+  background:rgba(20,8,12,.4);
+}
+.of-name{font-size:17px;letter-spacing:.16em;color:#f7eedd;line-height:1.5}
+.of-scene{display:block;margin-top:7px;font-family:var(--sans);font-size:10.5px;letter-spacing:.1em;color:rgba(244,233,214,.5)}
+.of-no{
+  position:absolute;top:14px;right:16px;z-index:3;font-family:var(--serif);
+  font-size:11px;letter-spacing:.18em;color:rgba(233,209,154,.55);
+}
+
+/* ================= 六、故事集 ================= */
+.story{padding:clamp(80px,11vh,130px) 0;background:linear-gradient(180deg,#2b1116,#331820 50%,#2b1116)}
+.story-layout{display:grid;grid-template-columns:296px 1fr;gap:clamp(20px,3vw,44px);align-items:start}
+.story-list{border-right:1px solid rgba(200,163,90,.18);padding-right:clamp(12px,2vw,26px)}
+.story-list-head{
+  font-family:var(--sans);font-size:10px;letter-spacing:.34em;color:rgba(200,163,90,.75);
+  margin-bottom:18px;padding-bottom:14px;border-bottom:1px solid rgba(200,163,90,.18);
+}
+.story-item-btn{
+  width:100%;text-align:left;appearance:none;background:none;border:0;cursor:pointer;
+  display:block;padding:16px 14px 16px 16px;margin-bottom:4px;position:relative;
+  border-left:2px solid transparent;transition:.35s;
+}
+.story-item-btn .si-no{font-family:var(--serif);font-size:10px;letter-spacing:.24em;color:rgba(200,163,90,.55);display:block;margin-bottom:8px}
+.story-item-btn .si-title{font-size:16px;letter-spacing:.16em;color:rgba(244,233,214,.78);display:block;line-height:1.5}
+.story-item-btn .si-meta{display:block;margin-top:8px;font-family:var(--sans);font-size:9.5px;letter-spacing:.14em;color:rgba(244,233,214,.34)}
+.story-item-btn:hover{background:rgba(200,163,90,.06)}
+.story-item-btn.on{background:linear-gradient(90deg,rgba(200,163,90,.14),transparent);border-left-color:var(--gold)}
+.story-item-btn.on .si-title{color:var(--gold-l)}
+
+.reader{
+  background:linear-gradient(170deg,#f8f0de,#ede0c6);
+  color:var(--ink);padding:clamp(28px,4vw,58px) clamp(24px,4.4vw,64px) clamp(30px,4vw,50px);
+  border:1px solid rgba(200,163,90,.45);position:relative;min-height:520px;
+  box-shadow:0 26px 60px rgba(0,0,0,.45);
+}
+.reader::before{content:"";position:absolute;inset:11px;border:1px solid rgba(168,130,60,.18);pointer-events:none}
+.reader-bar{
+  display:flex;justify-content:space-between;align-items:center;gap:14px;
+  padding-bottom:9px;border-bottom:2px solid #2f4a68;margin-bottom:24px;
+  font-family:var(--sans);font-size:8.5px;letter-spacing:.3em;color:#2f4a68;text-transform:uppercase;
+}
+.reader-bar .rb-r{opacity:.62;flex:none}
+.reader-head{padding-bottom:20px;margin-bottom:26px;border-bottom:1px solid rgba(120,90,50,.22);position:relative}
+.reader-kind{font-family:var(--sans);font-size:9px;letter-spacing:.32em;color:#a8823c;display:block;margin-bottom:12px}
+.reader-title{
+  font-size:clamp(24px,3vw,34px);font-weight:700;letter-spacing:.14em;color:#2d221c;
+  display:flex;align-items:center;gap:14px;
+}
+.reader-title::before{
+  content:"◆";font-size:8px;color:#f3ecd9;background:#3a3029;
+  width:22px;height:22px;display:grid;place-items:center;flex:none;letter-spacing:0;
+}
+.reader-info{display:flex;gap:18px;margin-top:12px;font-family:var(--sans);font-size:10px;letter-spacing:.18em;color:rgba(42,33,29,.42)}
+.reader-body{font-size:15.5px;line-height:2.15;letter-spacing:.06em;color:#3b3029}
+.reader-body p{text-indent:2em;margin-bottom:14px}
+.reader-body p:first-child::first-letter{font-size:1.05em;color:#8a6a3a}
+.reader-foot{display:flex;justify-content:space-between;align-items:center;margin-top:34px;padding-top:14px;border-top:2px solid #2f4a68;gap:14px}
+.reader-nav{
+  appearance:none;background:none;border:1px solid rgba(168,130,60,.45);cursor:pointer;
+  font-family:var(--sans);font-size:11px;letter-spacing:.2em;color:#7a5f39;padding:9px 18px;transition:.3s;
+}
+.reader-nav:hover:not(:disabled){background:rgba(168,130,60,.14);color:#2d221c}
+.reader-nav:disabled{opacity:.3;cursor:default}
+.reader-page{font-family:var(--sans);font-size:10px;letter-spacing:.24em;color:rgba(42,33,29,.42)}
+
+/* ================= 七、对话 ================= */
+.chat{padding:clamp(80px,11vh,130px) 0 clamp(90px,12vh,140px);background:linear-gradient(180deg,#2b1116,#3a1a20 44%,#2b1116)}
+.chat-stage{
+  position:relative;border:1px solid rgba(200,163,90,.32);
+  background:
+    radial-gradient(ellipse 60% 54% at 50% 0%,rgba(200,163,90,.14),transparent 62%),
+    linear-gradient(180deg,#35161c,#1f0c10);
+  padding:clamp(20px,3vw,34px);box-shadow:inset 0 0 80px rgba(0,0,0,.55);
+}
+.chat-stage::before{content:"";position:absolute;inset:8px;border:1px solid rgba(200,163,90,.14);pointer-events:none}
+.chat-window{height:clamp(320px,46vh,430px);overflow-y:auto;padding:8px 6px 16px;display:flex;flex-direction:column;gap:14px;scrollbar-width:thin;scrollbar-color:rgba(200,163,90,.4) transparent}
+.chat-window::-webkit-scrollbar{width:4px}
+.chat-window::-webkit-scrollbar-thumb{background:rgba(200,163,90,.4)}
+.msg{display:flex;gap:12px;align-items:flex-end}
+.msg.right{flex-direction:row-reverse}
+.msg-ava{
+  flex:none;width:38px;height:38px;border:1px solid rgba(200,163,90,.4);
+  display:grid;place-items:center;font-size:15px;
+  background:rgba(255,255,255,.04);
+}
+.msg-ava.pink{border-color:rgba(181,86,106,.6);color:#e7a8b6}
+.msg-ava.blue{border-color:rgba(140,190,205,.55);color:#bfe0e8}
+.msg-bubble{
+  max-width:76%;padding:12px 18px;font-size:13.5px;line-height:1.95;letter-spacing:.05em;
+  border:1px solid rgba(200,163,90,.16);background:rgba(244,233,214,.055);color:rgba(250,243,230,.9);
+}
+.msg.right .msg-bubble{background:rgba(140,190,205,.09);border-color:rgba(140,190,205,.22)}
+.msg-sys{align-self:center;font-family:var(--sans);font-size:10.5px;letter-spacing:.2em;color:rgba(233,209,154,.42);padding:8px 0}
+.chat-topics{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;padding-top:20px;border-top:1px solid rgba(200,163,90,.16)}
+.topic{
+  appearance:none;cursor:pointer;padding:9px 18px;border:1px solid rgba(200,163,90,.34);
+  background:none;color:rgba(244,233,214,.72);font-family:var(--sans);font-size:11.5px;letter-spacing:.16em;transition:.35s;
+}
+.topic:hover{background:rgba(200,163,90,.16);border-color:rgba(233,209,154,.8);color:#fff6e2}
+
+/* ================= 弹窗 ================= */
+.modal{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;padding:clamp(12px,3vw,36px);background:rgba(18,6,9,.86);backdrop-filter:blur(7px)}
+.modal.on{display:flex}
+.modal-paper{
+  position:relative;width:min(880px,100%);max-height:88vh;overflow-y:auto;
+  background:linear-gradient(170deg,#f8f0de,#ebe0c5);color:var(--ink);
+  border:1px solid rgba(200,163,90,.6);padding:clamp(26px,3.6vw,48px);
+  box-shadow:0 40px 100px rgba(0,0,0,.7);
+  scrollbar-width:thin;
+}
+.modal-paper::before{content:"";position:absolute;inset:11px;border:1px solid rgba(168,130,60,.22);pointer-events:none}
+.modal-close{
+  position:absolute;top:16px;right:20px;width:34px;height:34px;border:1px solid rgba(168,130,60,.4);
+  background:none;color:#7a5f39;font-size:16px;cursor:pointer;line-height:1;transition:.3s;z-index:5;
+  display:grid;place-items:center;
+}
+.modal-close:hover{background:rgba(168,130,60,.16);color:#2d221c}
+.mp-kicker{font-family:var(--sans);font-size:9.5px;letter-spacing:.34em;color:#a8823c;display:block;margin-bottom:14px}
+.mp-title{font-size:clamp(22px,2.8vw,32px);font-weight:700;letter-spacing:.14em;color:#2d221c;line-height:1.4}
+.mp-sub{margin-top:10px;font-family:var(--sans);font-size:11px;letter-spacing:.18em;color:rgba(42,33,29,.45)}
+.mp-body{margin-top:24px}
+.mp-body h5{
+  font-size:12px;letter-spacing:.28em;color:#a8823c;font-weight:600;margin:22px 0 10px;
+  display:flex;align-items:center;gap:10px;
+}
+.mp-body h5::after{content:"";flex:1;height:1px;background:rgba(168,130,60,.28)}
+.mp-body h5:first-child{margin-top:0}
+.mp-body p{font-size:14px;line-height:2.05;color:#4a3d35;letter-spacing:.05em}
+.mp-body ul{list-style:none;margin-top:6px}
+.mp-body li{position:relative;padding-left:16px;font-size:13.5px;line-height:1.95;color:#4a3d35;margin-bottom:6px}
+.mp-body li::before{content:"";position:absolute;left:0;top:11px;width:4px;height:4px;border:1px solid rgba(168,130,60,.75);transform:rotate(45deg)}
+.mp-egg{
+  margin-top:26px;padding:18px 22px;background:rgba(181,86,106,.07);
+  border-left:2px solid rgba(181,86,106,.5);
+}
+.mp-egg h5{margin-top:0;color:#a2506a}
+.mp-egg h5::after{background:rgba(181,86,106,.25)}
+.mp-egg p{font-size:13.5px;line-height:2;color:#5d4a50}
+
+/* ================= 页脚 ================= */
+.foot{
+  padding:clamp(40px,6vh,64px) 0 34px;border-top:1px solid rgba(200,163,90,.18);
+  background:#1c0a0e;
+}
+.foot-in{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
+.foot-name{font-size:16px;letter-spacing:.34em;color:rgba(244,233,214,.85)}
+.foot-name em{font-style:normal;display:block;font-family:var(--sans);font-size:8.5px;letter-spacing:.26em;color:rgba(200,163,90,.5);margin-top:10px}
+.foot-meta{text-align:right;font-family:var(--sans);font-size:10px;letter-spacing:.2em;line-height:2.1;color:rgba(244,233,214,.32)}
+.foot-line{height:1px;background:linear-gradient(90deg,transparent,rgba(200,163,90,.35),transparent);margin:28px 0 20px}
+.foot-copy{text-align:center;font-family:var(--sans);font-size:9.5px;letter-spacing:.26em;color:rgba(244,233,214,.22)}
+
+/* ================= 背景音乐 ================= */
+.bgm-btn{
+  position:fixed;right:22px;bottom:22px;z-index:70;width:54px;height:54px;border-radius:50%;
+  border:1px solid rgba(200,163,90,.55);cursor:pointer;
+  background:radial-gradient(circle at 50% 40%,rgba(107,50,57,.96),rgba(31,12,16,.96));
+  color:rgba(233,209,154,.9);font-size:16px;line-height:1;
+  box-shadow:0 10px 26px rgba(0,0,0,.5);
+  display:grid;place-items:center;transition:.35s ease;
+}
+.bgm-btn::before{
+  content:"";position:absolute;inset:-5px;border-radius:50%;
+  border:1px solid rgba(200,163,90,.22);
+}
+.bgm-btn:hover{border-color:var(--gold-l);color:#fff6e2;box-shadow:0 10px 30px rgba(200,163,90,.28)}
+.bgm-btn.on{color:#ffeec4}
+.bgm-btn .bgm-ico{display:block}
+.bgm-btn.on .bgm-ico{animation:spin 6s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ================= 响应式 ================= */
+@media (max-width:1024px){
+  .hall-grid{grid-template-columns:repeat(2,1fr)}
+  .of-grid{grid-template-columns:repeat(2,1fr)}
+  .chr-stage{grid-template-columns:.8fr 1.2fr}
+  .story-layout{grid-template-columns:1fr}
+  .story-list{border-right:0;border-bottom:1px solid rgba(200,163,90,.18);padding:0 0 14px;display:grid;grid-template-columns:repeat(2,1fr);gap:6px}
+  .story-list-head{grid-column:1/-1;margin-bottom:8px}
+}
+@media (max-width:820px){
+  .gnb{height:58px}
+  .gnb-name{font-size:13px;letter-spacing:.2em}
+  .gnb-name em{display:none}
+  .gnb-menu{gap:12px;overflow-x:auto;scrollbar-width:none}
+  .gnb-menu a{font-size:11.5px;letter-spacing:.12em;white-space:nowrap}
+  .cover-inner{grid-template-columns:1fr;padding-top:38px;gap:18px}
+  .cover-text{max-width:100%;order:2}
+  .cover-frame{width:min(196px,46%);justify-self:start;transform:rotate(.8deg);order:1;margin:0}
+  .cover-kicker{margin-bottom:16px}
+  .cover-title{font-size:clamp(38px,9.4vw,56px)}
+  .cover-desc{font-size:13.5px;line-height:1.95}
+  .cover-rule{margin:20px 0 16px}
+  .cover-quote{margin-top:16px}
+  .wall-frame{display:none}
+  .chr-stage{grid-template-columns:1fr}
+  .portrait{max-height:520px}
+  .chr-cols{grid-template-columns:1fr}
+  .chr-basic{grid-template-columns:1fr}
+  .hall-grid{grid-template-columns:1fr 1fr;gap:12px}
+  .hall-card{padding:18px 16px}
+  .hall-thumb{height:36%}
+  .of-grid{gap:12px}
+  .of-card .of-body{padding:16px}
+  .of-name{font-size:14px}
+  .foot-meta{text-align:left}
+}
+@media (max-width:520px){
+  .of-grid{grid-template-columns:1fr}
+  .hall-card{aspect-ratio:1/1.25}
+}
+</style>
+</head>
+<body>
+
+<!-- ================= 导航 ================= -->
+<nav class="gnb">
+  <a class="gnb-brand" href="#top">
+    <span class="gnb-seal"><span>蔷</span></span>
+    <span class="gnb-name">银蔷薇花房<em>SILVER ROSE</em></span>
+  </a>
+  <div class="gnb-menu">
+    <a href="#hall">书廊</a>
+    <a href="#people">人物</a>
+    <a href="#world">世界观</a>
+    <a href="#outfit">服设</a>
+    <a href="#story">故事集</a>
+    <a href="#chat">闲谈</a>
+  </div>
+</nav>
+
+<!-- ================= 一、封面 ================= -->
+<header class="cover" id="top">
+  <div class="wall-frame wf1"><i></i></div>
+  <div class="wall-frame wf2"><i></i></div>
+  <div class="wall-frame wf3"><i></i></div>
+  <div class="wall-frame wf4"><i></i></div>
+
+  <div class="wrap cover-inner">
+    <div class="cover-text">
+      <div class="cover-kicker"><i></i><span>杜塞尔公国 · 蔷园纪事</span></div>
+      <h1 class="cover-title">
+        <span>银蔷薇</span>
+        <span class="line2">花房</span>
+      </h1>
+      <div class="cover-rule"></div>
+      <p class="cover-desc">一本关于公爵与符术师的纪念册。<br>边境、蔷薇、批不完的公文，<br>以及总在窗边等她回来的那个人。</p>
+      <p class="cover-quote">「花房的蔷薇，和你一样，温柔又坚韧。」<br><b>—— 白屿</b></p>
+      <div class="cover-actions">
+        <a href="#hall" class="btn-gold"><span>翻开册页</span><span>→</span></a>
+        <a href="#story" class="btn-ghost">直接读故事</a>
+      </div>
+    </div>
+
+    <figure class="cover-frame">
+      <div class="cover-frame-inner">
+        <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/NLoobmcHHo6EBCxj1nncBgYbnLf" alt="蔷园的白蔷薇">
+        <figcaption class="cover-frame-cap"><b>银蔷薇</b>THE SILVER ROSE</figcaption>
+      </div>
+    </figure>
+  </div>
+
+  <div class="cover-scroll"><span></span>SCROLL</div>
+</header>
+
+<!-- ================= 二、书廊 ================= -->
+<section class="hall" id="hall">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-index"><span>CATALOG · 册页</span></div>
+      <h2 class="sec-title">书廊</h2>
+      <p class="sec-sub">六册，收录花房里的全部人事</p>
+    </div>
+
+    <div class="hall-grid">
+      <a class="hall-card reveal" href="#people">
+        <span class="hall-no">Ⅰ</span>
+        <div class="hall-thumb">
+          <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/B8HobDGV2oLFuNx8MXacAVfRnte" alt="池恩立绘">
+        </div>
+        <div class="hall-body">
+          <span class="hall-cat">CHARACTER</span>
+          <span class="hall-name">池恩</span>
+          <span class="hall-en">第十六代公爵 · 银蔷薇军团统帅</span>
+        </div>
+        <span class="hall-go">翻开 →</span>
+      </a>
+
+      <a class="hall-card reveal" href="#people">
+        <span class="hall-no">Ⅱ</span>
+        <div class="hall-thumb" style="background:radial-gradient(circle at 50% 55%,rgba(180,220,232,.18),transparent 66%),linear-gradient(160deg,#1b2f3a,#0e1a24)">
+          <div style="position:absolute;inset:0;display:grid;place-items:center;color:rgba(200,230,238,.55);font-size:44px;letter-spacing:.2em">✒</div>
+        </div>
+        <div class="hall-body">
+          <span class="hall-cat">CHARACTER</span>
+          <span class="hall-name">白屿</span>
+          <span class="hall-en">中州符术师 · 白氏家族传人</span>
+        </div>
+        <span class="hall-go">翻开 →</span>
+      </a>
+
+      <a class="hall-card reveal" href="#world">
+        <span class="hall-no">Ⅲ</span>
+        <div class="hall-thumb" style="background:radial-gradient(circle at 50% 40%,rgba(200,163,90,.2),transparent 64%),linear-gradient(160deg,#2a2038,#151020)">
+          <div style="position:absolute;inset:0;display:grid;place-items:center;color:rgba(233,209,154,.5);font-size:15px;letter-spacing:.5em">公国志</div>
+        </div>
+        <div class="hall-body">
+          <span class="hall-cat">WORLD</span>
+          <span class="hall-name">世界观</span>
+          <span class="hall-en">十七则词条 · 势力 地理 风俗 传说</span>
+        </div>
+        <span class="hall-go">翻阅 →</span>
+      </a>
+
+      <a class="hall-card reveal" href="#outfit">
+        <span class="hall-no">Ⅳ</span>
+        <div class="hall-thumb" style="background:radial-gradient(circle at 50% 50%,rgba(181,86,106,.24),transparent 64%),linear-gradient(160deg,#3a1a24,#1d0e14)">
+          <div style="position:absolute;inset:0;display:grid;place-items:center;color:rgba(240,200,210,.5);font-size:15px;letter-spacing:.5em">衣装</div>
+        </div>
+        <div class="hall-body">
+          <span class="hall-cat">WARDROBE</span>
+          <span class="hall-name">服设藏馆</span>
+          <span class="hall-en">九套衣装 · 版型 面料 搭配</span>
+        </div>
+        <span class="hall-go">查看 →</span>
+      </a>
+
+      <a class="hall-card reveal" href="#story">
+        <span class="hall-no">Ⅴ</span>
+        <div class="hall-thumb" style="background:radial-gradient(circle at 50% 50%,rgba(200,163,90,.16),transparent 66%),linear-gradient(160deg,#26201a,#141010)">
+          <div style="position:absolute;inset:0;display:grid;place-items:center;color:rgba(240,225,200,.45);font-size:15px;letter-spacing:.5em">四章</div>
+        </div>
+        <div class="hall-body">
+          <span class="hall-cat">STORY</span>
+          <span class="hall-name">故事集</span>
+          <span class="hall-en">主线三章 · 日常一章</span>
+        </div>
+        <span class="hall-go">阅读 →</span>
+      </a>
+
+      <a class="hall-card reveal" href="#chat">
+        <span class="hall-no">Ⅵ</span>
+        <div class="hall-thumb" style="background:radial-gradient(circle at 50% 60%,rgba(200,163,90,.22),transparent 60%),linear-gradient(160deg,#2c1a1e,#140a0d)">
+          <div style="position:absolute;inset:0;display:grid;place-items:center;color:rgba(240,225,200,.45);font-size:15px;letter-spacing:.5em">闲谈</div>
+        </div>
+        <div class="hall-body">
+          <span class="hall-cat">DIALOGUE</span>
+          <span class="hall-name">花房闲谈</span>
+          <span class="hall-en">五段日常对话</span>
+        </div>
+        <span class="hall-go">进入 →</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 三、人物 ================= -->
+<section class="people" id="people">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-index"><span>PERSONAE · 人物</span></div>
+      <h2 class="sec-title">人物档案</h2>
+      <p class="sec-sub">蔷薇与符笔的相遇</p>
+    </div>
+
+    <div class="chr-tabs">
+      <button class="chr-tab on" data-chr="chien">池恩<em>CHIEN</em></button>
+      <button class="chr-tab" data-chr="baiyu">白屿<em>BAI YU</em></button>
+    </div>
+
+    <div class="chr-panel on" id="panel-chien">
+      <div class="chr-stage">
+        <figure class="portrait">
+          <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/B8HobDGV2oLFuNx8MXacAVfRnte" alt="池恩 戎装立绘">
+          <figcaption class="portrait-tag">棘戎 · 戎装劲服 / 线稿</figcaption>
+        </figure>
+        <div class="chr-sheet">
+          <div class="chr-sheet-head">
+            <div>
+              <span class="chr-role">杜塞尔公国希恩公爵</span>
+              <h3 class="chr-name">池恩<span class="chr-name-en">CHIEN · ANNEKE SHEEN</span></h3>
+            </div>
+            <div class="chr-seal">银蔷薇<br>军团</div>
+          </div>
+          <dl class="chr-basic">
+            <div><dt>种族</dt><dd>纯人类</dd></div>
+            <div><dt>年龄</dt><dd>20 岁</dd></div>
+            <div><dt>身高</dt><dd>172 cm</dd></div>
+            <div><dt>身份</dt><dd>杜塞尔公国世袭公爵</dd></div>
+            <div style="grid-column:1/-1"><dt>特征</dt><dd>粉蓝渐变瞳 · 右眼泪痣 · 及腰棕发</dd></div>
+          </dl>
+          <div class="chr-cols">
+            <div class="chr-block">
+              <h4>性格特质</h4>
+              <ul>
+                <li>冷艳端方，行事利落果决，自带掌权者的疏离威严</li>
+                <li>心思沉稳克制，不轻易表露情绪</li>
+                <li>唯独对白屿会卸下防备，展露罕见的温柔</li>
+                <li>责任感极强，将公国与家族荣誉视作己任</li>
+                <li>嘴硬心软，习惯用行动代替言语</li>
+              </ul>
+            </div>
+            <div class="chr-block">
+              <h4>能力特长</h4>
+              <ul>
+                <li>精通剑术，身法精准利落</li>
+                <li>熟稔政务与贵族礼仪，气场沉稳</li>
+                <li>对蔷薇培育与花艺有独到心得</li>
+                <li>观察力敏锐，处事果决不拖泥带水</li>
+              </ul>
+            </div>
+          </div>
+          <div class="chr-quote">蔷薇有刺，方能护得自身周全。你若懂它，便知温柔只给意中人。</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="chr-panel" id="panel-baiyu">
+      <div class="chr-stage">
+        <figure class="portrait">
+          <div class="portrait-empty">
+            <div class="pe-in">
+              <span class="pe-mark">✒</span>
+              <span class="pe-txt">立绘待补<br>PORTRAIT TO BE PAINTED</span>
+            </div>
+          </div>
+          <figcaption class="portrait-tag">中州 · 符术师装束</figcaption>
+        </figure>
+        <div class="chr-sheet baiyu">
+          <div class="chr-sheet-head">
+            <div>
+              <span class="chr-role">中州来的符术师</span>
+              <h3 class="chr-name">白屿<span class="chr-name-en">BAI YU · OF THE WHITE CLAN</span></h3>
+            </div>
+            <div class="chr-seal">中州<br>符术</div>
+          </div>
+          <dl class="chr-basic">
+            <div><dt>种族</dt><dd>纯人类（先天性白化病）</dd></div>
+            <div><dt>年龄</dt><dd>19 岁</dd></div>
+            <div><dt>身高</dt><dd>162 cm</dd></div>
+            <div><dt>身份</dt><dd>中州符术师</dd></div>
+            <div style="grid-column:1/-1"><dt>特征</dt><dd>浅红琉璃瞳 · 雪白短发 · 皮肤雪白</dd></div>
+          </dl>
+          <div class="chr-cols">
+            <div class="chr-block">
+              <h4>性格特质</h4>
+              <ul>
+                <li>外在清透易碎，实则鲜活灵动、俏皮有活力</li>
+                <li>待人亲和有元气，唯独偏爱都给了池恩</li>
+                <li>钻研符术时专注沉稳，专业度极高</li>
+                <li>天性乐观，总能融化池恩的冷硬</li>
+                <li>爱撒娇也懂分寸，擅长化解对方的紧绷</li>
+              </ul>
+            </div>
+            <div class="chr-block">
+              <h4>能力特长</h4>
+              <ul>
+                <li>精通中州符术，画符手法精准流畅</li>
+                <li>通晓中州草药与医理，能调理伤病</li>
+                <li>心灵手巧，擅长编发花艺</li>
+                <li>行动力强，脚步轻快遇事敏捷</li>
+              </ul>
+            </div>
+          </div>
+          <div class="chr-quote">符笔能画万千阵法，却画不出我看向你时，眼底藏不住的笑意。</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 四、世界观 ================= -->
+<section class="world" id="world">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-index"><span>CODEX · 公国志</span></div>
+      <h2 class="sec-title">世界观</h2>
+      <p class="sec-sub">点开词条，读这一页的记载</p>
+    </div>
+    <div id="worldGroups"></div>
+  </div>
+</section>
+
+<!-- ================= 五、服设 ================= -->
+<section class="outfit" id="outfit">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-index"><span>WARDROBE · 藏馆</span></div>
+      <h2 class="sec-title">服设藏馆</h2>
+      <p class="sec-sub">九套衣装，皆有场合与分寸</p>
+    </div>
+
+    <div class="of-subhead reveal"><span class="zh">池恩 · 杜塞尔公国公爵</span><span class="en">CHIEN</span><i></i></div>
+    <div class="of-grid" id="ofChien"></div>
+
+    <div class="of-subhead reveal"><span class="zh">白屿 · 中州符术师</span><span class="en">BAI YU</span><i></i></div>
+    <div class="of-grid" id="ofBaiyu"></div>
+  </div>
+</section>
+
+<!-- ================= 六、故事集 ================= -->
+<section class="story" id="story">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-index"><span>MANUSCRIPT · 手稿</span></div>
+      <h2 class="sec-title">故事集</h2>
+      <p class="sec-sub">主线三章 · 日常一章 · 约一万三千字</p>
+    </div>
+
+    <div class="story-layout">
+      <aside class="story-list" id="storyList">
+        <div class="story-list-head">目录 · CONTENTS</div>
+      </aside>
+
+      <article class="reader" id="reader">
+        <div class="reader-bar">
+          <span class="rb-l" id="rbLeft">CH.01 · 画像</span>
+          <span class="rb-r">SILVER ROSE · NO.01</span>
+        </div>
+        <header class="reader-head">
+          <span class="reader-kind" id="readerKind">主线剧情</span>
+          <h3 class="reader-title" id="readerTitle">—</h3>
+          <div class="reader-info"><span id="readerLen">—</span><span id="readerIndex">—</span></div>
+        </header>
+        <div class="reader-body" id="readerBody"></div>
+        <div class="reader-foot">
+          <button class="reader-nav" id="prevBtn">← 上一章</button>
+          <span class="reader-page" id="readerPage">— / —</span>
+          <button class="reader-nav" id="nextBtn">下一章 →</button>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 七、对话 ================= -->
+<section class="chat" id="chat">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-index"><span>DIALOGUE · 闲谈</span></div>
+      <h2 class="sec-title">花房闲谈</h2>
+      <p class="sec-sub">挑一个话题，听听她们说什么</p>
+    </div>
+
+    <div class="chat-stage reveal">
+      <div class="chat-window" id="chatWindow">
+        <div class="msg-sys">—— 选中下方话题开始 ——</div>
+      </div>
+      <div class="chat-topics" id="chatTopics"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 页脚 ================= -->
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-in">
+      <div class="foot-name">银蔷薇花房<em>SILVER ROSE CONSERVATORY</em></div>
+      <div class="foot-meta">
+        <span>杜塞尔公国 · 南部边境 · 蔷园</span><br>
+        <span>OC 纪念册 · 卷一</span>
+      </div>
+    </div>
+    <div class="foot-line"></div>
+    <div class="foot-copy">CHARACTER &amp; STORY BY 花房主人 · 未经允许请勿转载</div>
+  </div>
+</footer>
+
+<!-- ================= 弹窗 ================= -->
+<div class="modal" id="modal">
+  <div class="modal-paper">
+    <button class="modal-close" id="modalClose">✕</button>
+    <span class="mp-kicker" id="mpKicker"></span>
+    <h3 class="mp-title" id="mpTitle"></h3>
+    <div class="mp-sub" id="mpSub"></div>
+    <div class="mp-body" id="mpBody"></div>
+  </div>
+</div>
+
+<!-- ================= 背景音乐 ================= -->
+<button class="bgm-btn" id="bgmBtn" aria-label="播放背景音乐">
+  <span class="bgm-ico">♪</span>
+</button>
+<audio id="bgm" loop preload="none" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/AIFGbC9moo6QtqxJHllcWVUPnUc"></audio>
+
+<script>
+/* ================= 数据 ================= */
+var STORY = [{"tag":"main","title":"画像","paras":["使团的马车抵达杜塞尔公国皇宫时，正值午后。","白屿从车窗帘子的缝隙里往外看，第一眼看到的是象牙白的石墙和鎏金的穹顶——在日光下亮得晃眼。她读过杜塞尔公国的典籍，知道皇宫正殿的穹顶上镶嵌着七颗红宝石，排列成玫瑰的形状；知道宫墙外有一整片人工湖，湖水引自北方的雪山融水。但书上的插图画不出阳光照在鎏金穹顶上那种刺目的、让人忍不住眯眼的光芒。","她把护目镜推到额头上，眯着眼看了好一会儿，直到眼睛发酸才低下头。手背已经泛红了。她从袖袋里摸出药膏盒子，一边涂一边想：那个叛逆的决定真值。","马车在侧门停下。使团团长——一位年过五十的老牌符师，姓周——在前面张罗着和公国的礼官对接。白屿跳下车，仰头打量面前这座宫殿，比她家的老宅大了不知道多少倍，光是侧门的门廊就有两人高。","“白屿，别乱跑。”周团长头也不回地叮嘱。","“知道。”","但她的人已经挪到了廊柱的另一侧，歪着头去看门廊穹顶上的壁画。画上是杜塞尔公国的建国传说——初代皇帝手持长剑，在边境线上种下第一株玫瑰。画中皇帝的红发被画师用金粉勾了边，在幽暗的门廊里依然熠熠生辉。","白屿看了好一会儿，才小跑着跟上使团队伍。","觐见安排在明天。使团被安顿在皇宫东翼的客院，每人一间房。阿苓在房间里归置行李，白屿站在窗前看了一会儿外面的花园，转身往门口走。","“小姐？”","“出去走走。”她已经跨过了门槛，“皇宫这么大，不看白不看。”","她从东翼开始逛。长廊、侧殿、藏书房、兵器陈列室。一路上遇到的侍从和宫女都用好奇的目光打量她——这个雪白头发、瓷白皮肤的中州少女，在深色调的皇宫走廊里格外扎眼。白屿不以为意，继续逛自己的。","藏书房里有一整面墙的玫瑰品种图鉴，每一页都配了手绘彩图。兵器陈列室里摆满了历代皇帝与皇室成员的佩剑和盔甲，最近的一副盔甲尺寸偏小，旁边的铭牌上写着“安妮可·希恩，十六代公爵，十五岁首战所着”。白屿在那副盔甲前站了一会儿，看着甲胄肩部一道深深的划痕。","她继续往前走。西翼的走廊比东翼更安静，光线也更暗。她走到尽头，拐了个弯，发现一条走廊的入口处悬着一块铜牌，借着烛光辨认了一下：皇室成员陈列厅。","门开着。白屿走了进去。","两侧墙壁上整齐地悬挂着历代皇室成员的肖像画，从开国皇帝与皇后的等身全身像开始，依次是历代皇帝、皇子、皇女，以及被封爵的皇室旁系。白屿一幅一幅看过去，在第七代皇帝的画像旁停了一下——那位皇帝的一子一女并排悬挂，皇子继位为第八代皇帝，皇女被封为边境领地的公爵。走廊中段偏后的位置，悬挂着一幅半身肖像。画框是和其他皇室成员统一的深色橡木，下方的铜制铭牌在烛光里泛着暗沉的光。","画中的少女看上去大约十五岁，暖棕色的长发垂落在肩前，在画面里泛着一层柔和的浅金色光泽。五官极标致，眉眼间却笼着一层远超年龄的冷意，粉蓝渐变的眼瞳平静地注视着画框外的世界，目光锐利而沉静。右眼下方不知是不是画师的笔误，竟有一点墨痕。","白屿低头看铭牌。上面用工整的公国文字刻着：","安妮可·希恩","第十六代杜塞尔公国公爵","亚历山德罗·希恩皇帝之弟——埃德温·希恩亲王之女","十五岁继位","没有生卒年份。因为还在世。","白屿重新抬头，仔细打量画中的少女。她之前读典籍时只知道安妮可是世袭贵族，没想到她身上流着皇室的血——当今皇帝的亲侄女。在这间陈列厅里，她的肖像和历代皇帝、皇子皇女悬挂在同一面墙上，位列皇室成员之中。","她的叔叔坐在皇宫正殿的宝座上，而她在十五岁那年穿上盔甲，独自走向边境。","画像里的那双眼睛平静地和白屿对视。她忽然觉得，画中人的嘴角比她想象中抿得更紧。","她不知道自己站了多久，直到走廊尽头传来侍从的脚步声才回过神来。烛火跳了两跳，画像里少女的暖棕长发被照得像是要流动起来。白屿退后一步，最后看了一眼那双粉蓝渐变的眼瞳，转身离开。","回东翼的路上，她走得很慢。她刚才扫了一眼紧挨着安妮可画像的那幅肖像铭牌——埃德温·希恩亲王，五年前病逝。也就是说，安妮可十岁出头就失去了父亲，十五岁正式继位。皇帝的亲侄女，本该养在深宫的金枝玉叶，却被画进了一幅冷色调的半身肖像里，眉间刻着远超年龄的沉稳，独自悬挂在陈列厅安静的墙壁上。","白屿回头看了一眼西翼的方向。走廊尽头暗沉沉的，什么也看不清。但她记住了那幅画的位置。","第二天傍晚，皇宫正殿。","水晶吊灯的光芒倾泻而下，几百支蜡烛同时燃烧，空气闷热而浓烈。白屿站在使团队伍的第二排，穿着她唯一一件正式的中州礼服，护目镜摘了，头发也难得梳得整齐，只脑后那根小发辫还是歪歪地垂在耳侧。","她把重心从左脚换到右脚，又从右脚换到左脚，被周团长回头瞪了一眼，才老实站好。","礼官敲了三声金杖。殿内瞬间安静。","正殿深处那扇雕满玫瑰纹样的橡木大门缓缓打开，所有人齐刷刷地行礼。白屿低下头，但慢了半拍——好奇心驱使她在最后一秒偷瞄了一眼。","她看见一个人影从门后走出来。一身利落的酒红色上衣与墨黑长裤，衣摆随步伐轻轻荡开，下摆侧边的开叉间偶尔闪过黑色长靴的靴面。靴底落在大理石地面上，节奏沉稳轻缓，每一步都不疾不徐。那身衣服收腰收得极漂亮，从直角肩到腰际的线条一气呵成，衬得整个人挺拔如竹。左胸前一枚金色的蔷薇徽章在烛光里微微一闪，哑光的质地，不扎眼，却让人无法忽略。","白屿还想再看清一点，但那双粉蓝渐变的眼瞳已经扫了过来。她赶紧低下头。","脚步声从她面前稳稳地走了过去。","“诸位请起。”","声音不高，但足够清晰。清冷的，低沉的，带着不需要刻意强调的威严。","白屿直起腰，抬起头。然后她看见了画像里的那个人。","安妮可·希恩站在正殿台阶之上，比画像里高了半个头。她的脸比画像里更瘦一点，下颌线条更锐利，眉眼间那道冷意也更重。那双粉蓝渐变的眼瞳在烛光里格外深邃，右眼下方的泪痣被淡妆微微盖住，但白屿还是一眼就找到了它的位置。","白屿站在人群里，远远地望着她。原来是泪痣啊……","安妮可从台阶上走下来，和使团团长握手致意。白屿没有听他们在说什么，她只是在看那双眼睛。画像里的那双眼睛，此刻正扫过使团成员——从团长到第一排，再到第二排。","然后那道目光停在了她身上。","两人的眼瞳隔着烛火和人群，撞在了一起。","白屿忘了躲开。她站在第二排靠边的位置，周围都是比她高半个头的使团成员，但她的头发太扎眼了——雪白的短发在满殿深色华服中，亮得像一团落在墨池里的雪。安妮可的目光落在她的发色上，移上她的脸，在浅红色的瞳孔上停留了一拍。","那一眼很短。短到白屿还没来得及看清安妮可的表情有没有变化，那道目光就已经收回去了。安妮可转向下一位使团成员，表情始终疏离冷淡，像是刚才那一瞬间的停留从未发生过。","白屿悄悄呼了一口气。她没有意识到自己刚才屏住了呼吸。","接待会持续了将近两个时辰。白屿全程站在队伍里，偶尔被周团长叫过去展示符笔和墨锭。她照做了，甚至还用刚学了两天的公国语言和一位老公爵寒暄了几句。整个晚上，她没有再和安妮可说过一句话，甚至没有机会靠近到三步以内。","但她注意到了一些事。安妮可整场只喝了半杯酒，脊背始终挺直，没有任何一刻靠在椅背上。有三位贵族先后走到她面前试图施压，她每一回都用不超过三句话把人打发走——语气礼貌而疏离，但那双眼睛在说到第三句时会微微眯起来，像是在无声地画下一条不可逾越的边界。三位贵族退下之后，都再也没有回来过。","散场时已是深夜。白屿揉着站酸了的腿往回走，回到房间后没有立刻睡。她趴在窗台上，看着对面西翼还亮着灯的窗户，找到了那个人影——修长挺拔，正低头批阅文件，暖棕长发的轮廓在纱帘上轻轻晃动。","皇室陈列厅里的那幅画又浮现在眼前。画像上的少女被烛火安静地照亮，而此刻纱帘后面的人影在深夜独自处理着永远批不完的公文。","白屿看了一会儿，把窗帘拉上了。","大约十天后，周团长把她叫到房间。","“公国南方边境的符阵年久失修，需要派人常驻维护。公国希望我们派最好的符术师过去，修完需要至少一年半载。”周团长顿了顿，“使团最多再待一个月就得返程。你是白家这一代技术最好的，没有家室拖累。驻守边境确实辛苦，但对你也是历练。”","白屿安静了几秒。她想起了中州那个四四方方的院子——四十七步，八十三步，六十二步。被院墙裁成矩形的天空。闷在墙后面模糊的鸟叫声。","“我去。”","周团长递给她一份文书。“驻地在公爵直辖的蔷园。符阵全权归你负责，到后听她安排。”","白屿接过文书，低头看了一眼。蔷园——她要住在她家。","深夜，白屿推开自己房间的窗户。夜风裹着蔷薇的香气涌进来。对面西翼的那扇窗还亮着，纱帘后面的人影还在低头批阅文件。","她把文书掏出来又看了一遍，抬头看了看对面那扇窗。","皇帝的亲侄女。边境的公爵。画像上那双不看向她的眼睛。","她要去她家了。"]},{"tag":"main","title":"蔷园","paras":["马车在官道上走了三天。","窗外的地势渐渐有了起伏——缓坡上长满了低矮的灌木和野花，远处山脊的轮廓在午后的薄雾里若隐若现。一条清浅的溪流沿着官道蜿蜒而下，水面上漂着几片被风吹落的叶子，在日光下闪着细碎的光。","“小姐，这一带还挺漂亮的。”阿苓掀开车帘，语气比头两天轻快了不少。","白屿正在翻一本路上买的公国民间风俗小册子，头也不抬地“嗯”了一声。她对南境的印象一直停留在典籍里那几句简短的描述——“杜塞尔公国南境，多山，产蔷薇，民风淳朴”——来之前她甚至还在地图上找过蔷园的位置，但地图上只标了一朵小小的蔷薇花，周围一片空白。","马车翻过一道缓坡，车夫在外面喊了一声：“前面就是了。”","白屿探出身子，眯着眼往远处看。","一栋三层高的石砌宅邸坐落在两道低矮山脊之间的平缓谷地里，灰白色的外墙在午后日光里泛着温润的米色调，墙面上攀满了密密匝匝的蔷薇藤蔓。时值夏末，蔷薇开得正盛——深红的、粉白的、浅紫的，一层压一层，把大半面墙都染成了流动的花瀑。风一吹，花瓣簌簌地落下来，在墙根的草地上铺了薄薄一层。","铁艺大门敞开着，门柱上没有繁复的雕花，只在顶端各立了一朵铁制蔷薇，花瓣用锻铁一片片敲出来再焊接成型，粗糙里带着朴拙的精致。马车驶入前院，白屿发现院子比她想象中更随性——没有几何形状的花圃，没有喷泉雕塑，只有沿着院墙自然生长的一大丛蔷薇，一条鹅卵石铺成的小径弯弯曲曲地穿过草坪，通向宅邸的正门。","一个侍从模样的中年男人迎上来，穿着深灰色制服，面带微笑：“白符师，一路辛苦。公爵吩咐过了，请随我来。”","白屿跳下车，把行囊往肩上一甩。阿苓抱着药箱小跑跟上。侍从领着她穿过草坪，推开宅邸正门，一股穿堂风扑面而来，带着淡淡的蔷薇香气和清冽的草木气息。","白屿站在门厅里，不由自主地放慢了脚步。","门厅不大，布置得雅致。地面铺着浅灰色的石板，打磨得光滑却不反光。正对面是一扇拱形落地窗，窗外正对着后院的一片草坪和远处山脊的轮廓，午后的日光从窗户泻进来，在石板地面上投下一块明亮的方格子。窗台上放着一只素陶花瓶，插了几枝新鲜的蔷薇，花瓣上还挂着露珠。","“白符师，这边请。”侍从领着她走上楼梯。楼梯扶手是深色橡木，转角处的窗台上摆着一盆蕨草。二层走廊的墙上挂着几幅小幅水彩，画的全是蔷薇——单瓣的、重瓣的、深红的、浅粉的，一幅一个品种，右下角用工整的小字标注了拉丁学名。白屿凑近看了一眼，落款是同样的字迹：A.S.。","“这是公爵画的。”侍从注意到她的目光，笑着解释，“公爵闲暇时喜欢画些花花草草，蔷园每个品种的蔷薇都被她画过一遍。”","白屿想起在皇室陈列厅里看到的那幅肖像画——画师用极细的笔触捕捉了少女冷冽的眉眼和微抿的嘴角，却没有画出她坐在蔷薇花丛里画水彩的样子。","她的房间在二层走廊的尽头。侍从推开门，白屿站在门口，愣了一拍。","房间比她想象中大。窗户正对着后院的草坡，窗帘是浅米色的亚麻布，被微风轻轻掀起一角。床铺上铺着淡青色的被褥，床头柜上放着一盏素白的陶瓷台灯，灯罩是手工纸质的，透出暖黄色的柔光。书桌靠窗摆放，桌上已经放好了一套中州规格的笔墨纸砚，旁边搁了一个小小的素白花瓶，插着两朵新摘的白蔷薇。靠墙的矮柜上整齐地码着一排陶罐，罐身上贴着标签——防晒药膏、晒后修复膏、防虫膏、护手霜——每一罐的盒底都刻着那朵小小的蔷薇纹样。","“这些都是公爵让人准备的。”侍从说，“她说白符师是中州人，可能用不惯公国的文具，就照中州使团的清单配了一套。那些药膏是庄园药房自己做的，比市售的温和些。”","白屿走到窗台前。窗台上放了一盆白蔷薇，花瓣层层叠叠，白得纯粹，在午后的光线里像一团安静的雪。素白的陶盆底垫着一个深色的陶盘，盘沿上刻着一个小小的蔷薇纹样。白屿伸手碰了碰最近的那朵花，花瓣柔软湿润，刚浇过水不久。","“知道了。”","侍从退了出去。阿苓开始归置行李，一边收拾一边絮叨：“小姐，这地方比我想的好多了——房间敞亮，窗户大，被褥是新的，还熏过香。这蔷薇香气淡淡的，闻着让人舒服。”她把药膏盒子从行囊里拿出来，和矮柜上那排陶罐对比了一下，有点不好意思地把自己带的药膏往角落里挪了挪，“他们准备得还挺齐全。”","白屿没有接话。她站在窗台前对着那盆白蔷薇看了一会儿，然后推开窗户往下看。窗外的草坪一直延伸到远处的小溪边上，溪水在日光下闪着光，溪边稀稀疏疏地长着几棵野蔷薇，枝条斜斜地探进水里。更远处是层层叠叠的丘陵轮廓，被夏末的薄雾笼成一片柔和的青灰色。","这里不是她想象中那个荒凉、干燥、风沙扑面的边境。她想起中州老宅那个四方的院子，想起被院墙裁成矩形的天空，想起趴在窗台上听过的那些模糊的鸟叫。","她把窗户推开更大一点，深深吸了一口气。空气里有蔷薇、青草、湿润的泥土和远处溪水带来的微凉水汽，和她十八年来闻过的所有味道都不一样。","“阿苓，”她忽然说，“下午我们去后院转转，那边有条小溪，溪边还有野蔷薇。”","“小姐，您手背还没涂药膏呢。”","“……先涂。”","第二天一早，白屿准时站在了书房门口。","她已经摸清了这栋宅子的大致格局。一层东侧是书房和一间小会客厅，西侧是餐厅，餐厅尽头有一道玻璃门，通往一座玻璃花房。昨天傍晚她去后院时远远瞥了一眼，花房里面绿意葱茏，隐约可见几株蔷薇沿着支架攀到了玻璃顶棚。她没有进去，只是在外面站了一会儿，看夕阳的光从玻璃顶棚上折下来，把里面的叶子染成半透明的金色。","白屿深吸一口气，敲了三下。","“进。”","她推开门。晨光从左侧的窗户斜斜地涌进来，在书桌上切出一道明暗交界线。两面墙的书架从地面直顶天花板，靠窗的墙上挂着几幅装裱好的植物标本——蔷薇叶片和花瓣，用细针固定在水彩纸上，旁边用工整的小字标注了采集时间和品种名称。桌上整齐地码着几份文件夹和一支钢笔，桌角放着一只素白的瓷杯，杯口冒着淡淡的热气。","池恩坐在书桌后面。","她没有穿皇宫接待会上那套礼服，穿着一件酒红色的立领上衣，领口和袖口用墨黑厚缎镶边，左胸上别着那枚哑光金色的蔷薇徽章。暖棕长发在脑后松松地束了一个低马尾，发尾垂在肩胛骨之间。晨光照在她的侧脸上，把粉蓝渐变眼瞳的颜色映得比烛光下更清透，也把眉间那道极浅的折痕映得明显了几分。","“中州使团驻杜塞尔公国符术师，白屿。”她按来之前在心里排练了好几遍的流程报了名字，“今日正式报到，请公爵指示。”","池恩放下钢笔，目光从她梳得整整齐齐的短发扫到胸前挂着的护目镜，又从她收紧的袖口扫到脚上那双沾了一点溪边湿泥的短靴——白屿心头一紧，她昨天去溪边踩了一圈，回来忘了擦鞋。","“护目镜挂在脖子上能遮阳吗？”","白屿愣了一下，下意识伸手摸了摸胸前的护目镜。池恩没有看她，垂下眼，从书桌右上角拿起一份装订好的文件，递了过来。","“边境符阵的全套图纸，共四十七页。第一到第十五页是总体布局和关隘分布，第十六到第三十二页是各节点的符文阵列详图，第三十三到第四十七页是近三年的故障记录和维护日志。”","白屿双手接过文件，翻开第一页。总布局图，比例尺、图例、坐标网格，一应俱全。她翻了两页，抬头看池恩。","“维修的优先级？”","“东南段优先。第三、第四、第七哨所附近的节点最为薄弱，上次检修在四年前。若发生边界冲突，东南段将是压力最集中的区域。”","“我下午去东南段实地看看。”","“随行安排两名士兵。南境午后日头猛烈，若在无人区中暑无人施救。”池恩顿了顿，“备足水。”","白屿张了张嘴，想说“我自己会注意”，但池恩已经低下头，拿起钢笔翻开了桌上一份公文。动作自然而流畅，像是“接见新来的符术师”这件事已经准时结束，接下来该处理下一项了。","白屿站在原地，看着低头批阅公文的池恩。晨光在她的发丝上镀了一层极浅的金色，束发的黑色皮绳尾端被从窗户吹进来的微风轻轻拨动。她想起皇室陈列厅里那幅半身肖像——画中人穿着庄重的礼服，粉蓝渐变的眼瞳平静地看向画框外某个遥远的方向，目光从不落在任何具体的人身上。","但现在这个人隔着一张书桌，记得给她准备朝北的房间，用中州规格的笔墨，告诉她东南段优先，安排两名士兵随行，还注意到她胸前挂着护目镜而不是戴在眼睛上。","白屿把文件抱在胸前，微微弯起嘴角。","“是，公爵大人。正午巡查我一定戴好。”","她说完便推门出去了，脚步轻快。门合上之前，她似乎听到书房里钢笔划过纸面的声音顿了一拍，又似乎没有。","白屿站在走廊里，翻开文件第一页，找到东南段的坐标。她把图纸抱在怀里往二层走，路过走廊墙上那排水彩蔷薇画时又看了一眼。第六幅画的是白蔷薇，和她窗台上那盆一模一样。画面右下角的落款字迹利落清秀——A.S.——旁边还加了一行极小的字：花期初夏至秋，喜阳，耐半阴。","她忽然想起昨天傍晚在玻璃花房外面站着的那个瞬间。夕阳从玻璃顶棚上折下来，把里面的叶子染成半透明的金色。她站在外面，没有进去，但光已经透出来照到了她的脚面上。","白屿回到房间，把图纸放在书桌上摊开，然后走到窗台前，低头看了看那盆白蔷薇。花瓣上还挂着早晨的露珠，在日光下泛着微微的光。她拿起旁边的小水壶，往盆土里加了一点点水，然后翻开图纸第一页。","总布局图的右下角有一行手写的小字，字迹和她昨天在矮柜药膏盒底看到的一模一样——清隽有力，收锋利落：","“东南第三哨所南侧有蛇，穿长靴。”","白屿眨了眨眼，把这句话看了两遍，然后把图纸翻到下一页。","窗外蔷薇花瓣被风吹落了几瓣，飘进窗台，落在她摊开的图纸边上。"]},{"tag":"main","title":"中州来的符师","paras":["池恩收到皇宫函件那天，南境的傍晚正好。夏末的风从山谷里灌进来，带着蔷薇将谢未谢的残香，和她刚练完剑后身上微微发烫的体温搅在一起。她在书房坐下，拆开函件，一目十行扫完正文，然后翻到附页的使团名录。","翻到最后一页时，手指停了。","照片上是个雪白头发的少女。额前碎刘海轻薄蓬松，脑后扎一根细细的小发辫，歪歪地垂在耳侧。浅茶色护目镜后面，眼睛弯成两枚浅浅的月牙，嘴角露出两个极小的梨涡。白得晃眼，像中州冬天落在松枝上的新雪，还没被人踩过，还带着毛茸茸的棱角。","白屿。中州白家符术传人。十九岁。天生白化病。","池恩在烛火下坐了半盏茶的功夫，才拉了一下铃绳。","管家进来的时候，她已经把名录合上了，搁在桌角，和其他公文叠在一起。她的手指在名录的牛皮纸封面上轻轻叩了两下，开口时语速比平时慢了一点。","“把二层走廊尽头那间朝北的房间收拾出来。”朝北。她心里过了一遍庄园的房间朝向。只有走廊尽头那间，窗户对着后院的草坡，一整天都不会有直射光进去。窗外的树荫能挡掉大半紫外线。","“窗帘换成浅米色亚麻布，薄一点，透风。床褥用淡青色，素面的，不要绣纹。”她在脑子里把那间房走了一遍。床上铺什么颜色，书桌摆在哪个位置，窗台上缺什么。一样一样想好了，才继续往下说。","“去中州商铺采买一套符术师规格的笔墨纸砚，放在桌上。纸要檀皮宣，墨要松烟墨，砚要歙砚，笔要狼毫小楷——笔杆上的刻字让他们用中州楷体，别刻公国文字。”","她顿了顿。这些规格是中州使团给公爵府发的正式函件里附带的技术附录，她看完记住了，没有刻意背过。","“再让庄园药房准备防晒药膏和晒后修复膏，成分温和一点。”","管家一一记下。池恩的指尖还搁在那本名录的封面上，指腹无意识地摩挲了一下牛皮纸的边角。","“窗台上放一盆白蔷薇。”","她说完这句，自己先停了半拍。“算了，那盆我来挑。你先把别的备齐。”","管家退下了。池恩重新拿起笔，但笔尖悬在纸上好一会儿没落下。窗外蔷薇藤被风吹得簌簌响，几瓣深红的花瓣贴在纱帘上，又滑下去。","她低头看了眼名录封面上自己倒映在铜制名牌里的影子，心里默念着那个少女的名字。","三天后的傍晚，她独自骑马出发。","从蔷园到都城，快马三天。这条官道她走过无数次。十五岁那年第一次进都城觐见皇帝叔父时，骑的是同一匹马，走的是同一条路。那时她刚继位不到三个月，盔甲肩部还留着首战的划痕，马背上颠簸的每一里路都在想：到了都城该说什么，该用什么表情，该把手放在哪里才不会被看出她其实还不太确定自己能不能守住边境。","如今五年过去，她不再需要想这些了。她在马背上可以分出神来辨认沿途的村庄和溪流，可以注意到官道两侧的野蔷薇今年开得比往年早了十来天。入秋后叶子开始卷边，花瓣边缘泛着干枯的焦黄。","第三天午后，都城的轮廓出现在地平线上。象牙白宫墙在日光下泛着温润的米色，鎏金穹顶上七颗红宝石排成蔷薇造型，远远望去像一簇燃烧的星火。她在宫门前下马，把缰绳交给侍从，靴底落在石板地上，节奏不疾不徐。","进客院之前，她在门廊下停了一步。","东翼的方向，几扇窗户半开着。有一扇窗台上搭着一件晾晒的浅青色外衣，袖口被风吹得一荡一荡。窗台下面，一只灰白条纹的野猫正蜷在墙根打盹。","中州使团已于昨日抵达。","池恩收回目光，走进了西翼的走廊。","傍晚来得很快。礼官敲了三声金杖，正殿的水晶吊灯倾泻而下，几百支蜡烛同时燃烧。空气里混合着融化的蜂蜡味、宾客身上的香水味、和陈年丝绸被体温烘出的闷热气息。池恩在正殿大门后站了片刻，低头理了理袖口的蔷薇刺绣——其实刺绣没有歪，她只是需要这个动作让手指找点事做。","门开了。","她走进去的时候，人群齐刷刷低头。靴底落在大理石地面上，每一步的间隔都卡在她数了千百遍的节奏上。安静从她脚尖往四周蔓延，像是水面被石子推开的涟漪。","她扫过使团的第一排，扫过第二排，目光停在靠边的位置。","那个雪白头发的少女正低着头，额前碎刘海遮住了眉眼，脑后的细发辫歪歪地垂在耳侧，发尾从皮绳里翘出一小撮，像出门前随手一扎就没再管过。少女正偷偷把重心从左脚换到右脚，肩膀几乎看不出来地晃了一下。","池恩的目光在她发顶上停了约莫一个呼吸的功夫，然后移开。","“诸位请起。”","她从使团面前走过去，靴底的节奏没有乱。那个少女大概不知道刚才有人在看她，还在低头研究自己袖口上蹭的一点墨渍。","觐见持续了将近两个时辰。","池恩实在不喜欢应付这种社交场面，以往都是冷着张脸希望那些贵族能看点眼色，今天偏偏有三个不知好歹的家伙上来讨好处。待她用话术糊弄过去后，她重新端起酒杯，目光从杯沿上抬起来，越过半杯未动的红酒，落在那头白发。","白屿正被周团长叫过去展示符笔和墨锭。她拿着笔，在面前的宣纸上随手画了一道符文，动作利落得像手腕里装了轴承。旁边一位老公爵凑过去看，用带着口音的中州话和她说了句什么。白屿回了，口音同样浓重，但语法没错，还带了个敬语后缀。老公爵被她逗得笑起来。","散场时已是深夜。走廊里的烛火已经熄了大半，只剩下几盏壁灯还在烧，光晕昏黄。她经过一扇对着东翼的拱窗时，脚步顿了顿。东翼客院的窗户大多已经熄了灯，只有一间还亮着。窗帘拉着，光从窗帘缝隙里漏出来，细细的一条，暖黄色，像是床头灯还开着。纱帘后面没有走动的人影，安静得像一幅静物画。","池恩在拱窗前站了片刻，才继续往前走。","那天夜里她批阅公文到凌晨。中间抬头往窗外看过一次，东翼的那扇窗已经熄了。她低头继续批，钢笔划过纸面的声音在安静的夜里被放大了好几倍，像是有人拿指尖轻轻叩着桌面。","在都城的最后一天，她把皇室宗族的事务处理完，又去了趟皇宫的藏书房。她翻了翻最新的符阵技术文献，在笔记本上抄了几个段落，然后在回廊里遇到了一个曾经教过她公国历史的老师。老师问她边境如何，她说一切都好。老师说你看上去比上次来的时候瘦了点，她说没有，只是换了件收腰的衣服。","当天下午，她骑马返回蔷园。","回去的路走了三天。来时是赶路，回去也是赶路，但马背上的心思不太一样。来时她只需要考虑觐见的流程和边境的防务。回去时她脑子里多了一张名录上的照片，和一双偷偷从第二排抬起来看向她的浅红色眼睛。","那双眼睛里没有敬畏。没有畏惧。没有“这就是那个十五岁继位的孩子”。只有好奇。很干净的、单纯的、毫不掩饰的。","她攥了攥缰绳，夹了一下马肚，让马跑得快了一点。","回到蔷园是出发后的第九天傍晚。蔷薇藤在暮色里静静垂着，花瓣在斜阳里泛着暖金色的光。管家迎上来，向她禀报房间的准备情况。","“三罐药膏不够。再加一罐晒后修复的。”池恩一边往书房走一边说，“边境日头比都城烈。她每天都要跑野外。”","管家应了。她走到书房门口，又回头。","“白蔷薇浇水了没有？”","“浇了，今天早上浇的。”","她点了点头，推门进去。","十天后，白屿到了。","池恩站在书房的落地窗前，远远看见官道上一辆马车翻过缓坡，车帘被风掀起一角。马车在铁艺大门前停下，一个雪白头发的少女跳下来，把行囊往肩上一甩，仰头打量面前的宅邸。","池恩退后一步，从窗前走回书桌后面坐下，整了整袖口，把桌角的文件摆正，拿起钢笔，又放下。她重新拿起笔，翻开一份公文。","次日敲门声准时响起。","三下，不轻不重。这个时刻，比她指定的报到时间早了约莫半盏茶的功夫。","“进。”","门推开。晨光从左侧窗户斜斜涌进来，在池恩的侧脸上切出一道明暗交界线。","白屿站在门口。浅青色的中州劲装，护目镜挂在胸前，没戴在眼睛上。短发在晨光里泛着浅浅的银光，脑后那根小发辫还是歪的，和觐见那天一样。浅红色的眼瞳在日光下更通透了几分，像中州老坑琉璃被搁在灯下。","池恩的目光从她的发梢往下扫。扫过脖子上的护目镜，扫过收紧的袖口，扫过她脚上那双短靴。靴面上沾了几块干了的湿泥，边缘已经泛起灰白。","昨天傍晚，管家来禀报白符师安顿好之后去后院转了转，沿着溪边走了很远，踩了一脚湿泥。池恩当时正在批公文，只应了一声。现在她看见了那双鞋上的泥。","她没有提。","“中州使团驻杜塞尔公国符术师，白屿。今日正式报到，请公爵指示。”","声音比她想象中清亮一点，尾音微微上扬，带着点没散干净的雀跃。池恩放下钢笔，目光再次扫过她胸前的护目镜。","护目镜挂在脖子上能挡什么太阳。","“护目镜挂在脖子上能遮阳吗？”","白屿愣了一下，下意识伸手去摸胸前的护目镜。手指碰到镜框时，指尖轻轻蜷了一下。","池恩没有等她回答。她垂下眼，从书桌右上角拿起那份装订好的文件。","昨晚她在书房坐到很晚。边境符阵的全套图纸摊在桌上，她按哨所、节点、年份重新排过序，东南段那几个薄弱节点的故障记录核对了三遍。装订之前，她在文件末尾加了一行手写的小注。","她翻到那一页，确认墨迹干了，才合上文件。","“边境符阵的全套图纸，共四十七页。第一到第十五页是总体布局和关隘分布，第十六到第三十二页是各节点的符文阵列详图，第三十三到第四十七页是近三年的故障记录和维护日志。”","白屿双手接过，翻开第一页。低头时额前碎刘海滑下来挡住眼睛，她用食指随手撩回去。","“维修的优先级？”","“东南段优先。”池恩的语速比刚才快了一点。“第三、第四、第七哨所附近的节点最为薄弱，上次检修在四年前。若发生边界冲突，东南段将是压力最集中的区域。”","“我下午去东南段实地看看。”","池恩的手指在桌面上停了一拍。她想起上个月自己去东南段巡察的情景。那几个哨所靠近沼泽，夏末午后日头最毒，灌木丛里藏着蝮蛇。她在第三哨所南侧遇到两条，被随行士兵挑开时，蛇身还在剑尖上扭了好几圈。在南境遇到蛇是再正常不过的事，不值得专门说。","但昨晚她写那行小注的时候，笔尖在纸上停了很久。","她还是写了。","“随行安排两名士兵。”她开口时，语气和刚才交代图纸时一样平稳，“南境午后日头猛烈，若在无人区中暑无人施救。备足水。”","白屿张了张嘴，好像想说什么。","池恩没有给她说话的机会。她低下头，拿起钢笔，翻开桌上一份待批阅的公文。动作流畅自然，像是这场报到已经准时结束，接下来该处理下一项公务了。","笔尖落在纸面上，没有移动。","她用余光看见白屿站在原地看了她一会儿。那两道浅红色的目光落在她的额头上、眉间、握着钢笔的手指上，轻轻扫过她右眼下方那颗泪痣。今天没有化妆，那颗泪痣烛火下看不清，但晨光里应该很明显。","然后白屿弯起嘴角。那个弧度不大，但池恩看到了。","“是，公爵大人。正午巡查我一定戴好。”","她推门出去了。脚步声比来时更轻快，到了走廊上就变成小跑，鞋跟在石板地上敲出一串细细碎碎的声响。","池恩的笔尖停在纸面上，墨迹在起笔处洇开一个极小的圆点。她看着那个圆点慢慢扩散，才把笔提起来。","她没有抬头。过了好一会儿，才重新开始写字。","窗外传来阿苓追在白屿身后喊“小姐手背还没涂药膏”的声音，然后是白屿模模糊糊的回应，被风吹散了。池恩放下笔，站起来走到窗前。","后院的草坪延伸到远处的小溪边。一个雪白头发的身影正沿着小径往东南方向走，步伐轻快，身后的细发辫跟着动作一颠一颠。她一边走一边抬手把护目镜往眼睛上推，动作随意，像只是顺手。","池恩站在纱帘后面，看着那个身影翻过草坡，被灌木丛遮住了大半。","她想起觐见那天。","使团所有人的目光都低垂着，只有那个雪白头发的少女在最后一秒偷偷抬起了头。她以为没有人注意到，但池恩在台阶上看见了。隔着烛火和人群，那双浅红色的眼睛越过前排成员的肩膀，直直地望向她。","没有打量，没有评估。只是一个少女想看清另一个少女，在满屋子低头的人中间，偷偷地把眼睛抬了起来。","池恩转身走回书桌。窗台上几瓣被风吹落的蔷薇花瓣落在摊开的使团名录边缘，她伸手把它们拂到一旁，指尖碰到图纸右下角那行字——","白屿，百年难遇的符术天才，中州白家符术传人预备役。"]},{"tag":"daily","title":"碧涧","paras":["池恩从书房出来的时候，闻到了一股不太一样的味道。","不是玫瑰。她在蔷园住了五年，闭着眼都能分辨出庄园里每一株蔷薇的花期——东南墙那排是大马士革，花房门口是波旁，窗台下那丛是野生的多花蔷薇，每年只开一季，香气淡得几乎抓不住。而现在飘进鼻腔的，是某种更陌生的东西。清苦的，带着点草木的涩，不甜，不浓，像雨后林地翻开湿泥时那股子干净。","她循着味道走到东侧偏厅门口，往里看了一眼。","白屿盘腿坐在茶椅上，面前摆着一套青得发亮的瓷壶。护目镜推到脑门上，露出白得近乎透明的额头，正低着头往壶里拨茶叶，动作很慢，指尖沾着些碎茶末。她今天穿了件浅青色的中州劲装，袖子挽到手腕以上，露出两条细白的小臂。","白屿听见脚步声，抬头看见她，眼睛就亮了。","“好了好了，刚好第一泡。”她从椅子上跳下来，发辫在肩头甩了一下，“你批完了？我算着时间泡的。”","“差不多了。”池恩走进去，在她对面坐下，“什么东西这么香？”","“中州的茶，叫碧涧。”白屿拎起壶，给她倒了一杯。倒茶的动作很稳，和她平时画符一个样，手指像钉在空中似的，半点不晃。“不是什么金贵东西，但回甘好。你先闻闻。”","池恩端起杯子凑近鼻尖。那股清苦味更浓了，底下压着一丝若有若无的甘甜，要很仔细才能捕捉到。","“跟你身上的味儿挺像。”","白屿愣了一下，低头揪起自己领口闻了闻，笑起来：“是墨。我画符用的墨是拿茶叶熏过的，我师父老骂我糟蹋东西。”","她给自己也倒了一杯，抿了一口，忽然想起什么，又起身去旁边的矮柜上端来一个碟子。","“食堂今天做蜂蜜糕，我去得早抢到四块。”她把碟子搁在池恩面前，“配这个茶正好。中州的茶头一次喝容易觉得苦，有甜的垫一下会好很多。”","池恩低头看那碟子。四块蜂蜜糕码得整整齐齐，边角完整，是挑过的。她拿起茶杯抿了一口。入口确实有点涩，但没等她皱眉，那股涩就散开了，变成一种很清的回甘，从舌根漫到喉咙，干干净净的。","“怎么样？”白屿托着腮看她，眼睛里全是期待，半点没藏。","“……挺好的。”池恩又喝了一口，“比想的顺口。”","白屿整个人往椅背上一靠，脸上绽开一个大大的笑，嘴角两颗梨涡完全露了出来：“我就知道你会喜欢！我之前拿别的茶试过，太苦的配蜂蜜糕发腻，太甜的又压不住蜂蜜味儿。就这个碧涧刚好，先苦后甜，谁也不抢谁的。”","她说的时候语气很随意，随手捞了一块蜂蜜糕咬了一口，腮帮子鼓鼓的。","池恩端着杯子的手顿了顿。“你试了几种？”","“三种。”白屿嚼着糕，含含糊糊地说，“先试了黄山毛峰，太苦；又试了龙井，太淡；最后试这个碧涧，刚好。”","她说得好像只是随手试了三杯茶。但池恩知道，这三种茶叶意味着三次完整的冲泡、品饮、对比、记录——画符的人做事向来是这个路数，一件事不做完不撒手。","池恩没说话，低头咬了一口蜂蜜糕。甜味在嘴里化开，和刚才的茶香叠在一起，确实是刚刚好的搭配。","“以后可以多泡这个。”她说。","白屿的眼睛一下子亮了，整个人往前一倾，差点把茶杯碰翻：“真的？那我回去就把我师父那罐全搬来。反正他一个人也喝不完，放他那儿也是落灰。”","池恩看她那个样子，嘴角压了压没压住，露出一个很浅的笑：“他骂你怎么办。”","白屿盯着她的脸看了好几秒，那个笑还没收回去。然后她自己也跟着笑，笑得比刚才还灿烂，眼睛弯弯的，小声说了一句：“骂就骂。你再笑一下，让他多骂两句也行。”","池恩别过脸去，端起茶杯挡住半张脸。耳朵有点热。她知道自己的耳朵肯定红了，因为白屿在对面笑得更欢了。","窗外有风吹进来，带着蔷薇藤的叶子沙沙响。桌子上两个瓷杯挨得不远，一个盛着澄绿的茶汤，一个剩了半杯。"]}];
+
+var WORLD_GROUPS = [
+  { no:'Ⅰ', name:'政治势力', en:'POWERS', items:[
+    { k:'杜塞尔公国', d:'实行君主世袭制的西式公国，以希恩家族为世袭皇室，采用中央皇权统领、地方贵族世袭封地的治理架构。贵族女性拥有完整的爵位继承权与军政大权，可直接领兵理政、管辖封地。公国与东方中州保持官方外交往来与技术合作，依托边境驻防军团与超凡符阵共同拱卫国境。' },
+    { k:'希恩家族', d:'杜塞尔公国的统治皇室，以蔷薇纹章为家族核心标识。家族旁支宗室可受封边境领地并世袭统治，其中旁支成员安妮可·希恩（池恩）为当今皇帝的亲侄女，是南部边境领地的第十六代世袭领主，十岁丧父，十五岁正式继位守边。' },
+    { k:'银蔷薇军团', d:'杜塞尔公国的核心边防军事力量，成立于三百年前，以银蔷薇为军团象征，寓意坚韧与温柔。军团世代驻守公国边境，是国家防御体系的重要支柱，与南部边境符阵共同构成国境防护屏障。' },
+    { k:'中州符术师使团', d:'来自东方中州的官方外交与技术团队，拥有体系成熟的符术传承。受杜塞尔公国官方邀请派驻南部边境，专职负责边防符阵的巡检、维护与修复；使团内的符术师为公国官方认可的技术型客卿，享有对应待遇与边境事务参与权。' }
+  ]},
+  { no:'Ⅱ', name:'地理志', en:'GEOGRAPHY', items:[
+    { k:'杜塞尔公国皇宫', d:'位于公国都城的最高权力与礼仪中心，主体为象牙白石墙搭配鎏金穹顶，穹顶镶嵌七颗红宝石排列成蔷薇造型，宫外引北方雪山融水修建有人工湖。内部设有皇室肖像陈列厅、藏书房、兵器陈列室，是接见外邦使团、举办王室盛典的核心场所。' },
+    { k:'蔷园', d:'坐落于南部边境山谷中的世袭领主庄园，是南部边境的最高治所，兼具理政、居住、军事调度三重功能。宅邸为石砌建筑，外墙与庭院遍布蔷薇藤蔓，内设政务书房、玻璃花房与演武场地，整体风格务实雅致，无过度奢华的装饰。' },
+    { k:'南部边境线', d:'杜塞尔公国南部的国境防御带，地貌以缓坡丘陵、溪流林地为主，植被丰茂，野生蔷薇分布广泛。全线布设有超凡符阵防御体系，划分多处哨所与符文节点，其中东南段防御最为薄弱，是边境冲突的高风险区域。' }
+  ]},
+  { no:'Ⅲ', name:'风俗文化', en:'CUSTOMS', items:[
+    { k:'蔷薇祭', d:'公国一年一度的全民传统节日，于每年蔷薇盛放的时节举办。节日期间满城民众都会佩戴蔷薇花冠，聚集在花田间饮酒诵诗；各地公爵府会对外开放私家花园，接待民众入内参观，是融合花艺、诗歌与民俗的盛大庆典。' },
+    { k:'蔷薇崇拜', d:'蔷薇是杜塞尔公国的国家符号与皇室家族象征，广泛应用于皇室纹章、服饰、建筑、器物的装饰纹样中，深度融入官方礼制与日常审美。' },
+    { k:'饮食特色', d:'蜂蜜糕是公国最具代表性的传统点心，以当地野花蜂蜜为原料制作，口感甜而不腻，是民间与贵族阶层都广为喜爱的日常吃食。' },
+    { k:'贵族风尚', d:'杜塞尔公国贵族礼仪规范森严，正式场合有着严格的着装与行为礼制。贵族子弟普遍接受政务、剑术双重教育，边境贵族更需同时具备军事指挥能力与领地治理能力，贵族女性可正常承袭爵位与执掌权力。' },
+    { k:'符术传统', d:'源自东方中州的超凡技术传统，以符笔、特制墨锭、符纸为核心载体，既可以制作单体护身符纸，也能够搭建大型防御符阵。符术修习极为考验指尖控制力与专注力，需常年练习以保证符文绘制的精准度。' }
+  ]},
+  { no:'Ⅳ', name:'历史传说', en:'LEGENDS', items:[
+    { k:'开国传说', d:'相传杜塞尔公国初代皇帝手持长剑，在边境线上亲手种下第一株蔷薇，以此划定国境、奠定公国基业。这段事迹被绘制在皇宫门廊的壁画之上，是公国家喻户晓的开国叙事。' },
+    { k:'银蔷薇军团起源', d:'三百年前，初代军团统帅选定银蔷薇作为军团标识，赋予其“坚韧与温柔”的精神内核。军团自此世代传承，驻守边境至今，成为公国历史中守护国境的标志性精神符号。' },
+    { k:'边境领主传承', d:'南部边境领地为希恩家族旁支的世袭封地，传承至第十六代时，领主之位由年仅十五岁的安妮可·希恩（池恩）承袭。她少年继位镇守边境，肖像被列入皇室成员陈列厅，是公国近代颇具传奇色彩的少龄领主。' }
+  ]}
+];
+
+var OUTFITS = [
+  { key:'chien', no:'Ⅰ', tag:'公务常服', name:'绯枢 · 议政官装', scene:'日常议政 · 接见臣属',
+    scenes:'日常议政批阅、接见臣属、庄园议事、常规贵族会晤等正式办公场景，平衡贵族庄重感与军人利落感。',
+    version:'立领中长款收腰上衣 + 高腰直筒长裤，整体利落直线条。上衣长度至大腿中部，腰部精准收腰，下摆两侧开叉；长裤高腰直筒，裤脚收进靴筒，垂坠感强，久坐不易起皱。',
+    fabric:'主色哑光酒红，墨黑厚缎窄边镶边，红黑配比约 7:3。含羊毛厚缎底布，暗织同色系蔷薇提花，挺括抗皱、垂坠感佳。',
+    match:['鞋履：黑色 3cm 低跟牛皮正装靴，靴面压暗纹蔷薇','配饰：小巧蔷薇金耳钉 + 墨黑宽版牛皮腰带 + 家族佩剑','随身：胸口内侧口袋揣家族制式钢笔与空白便签'],
+    egg:'日常为自然披发，伏案久了发丝垂落碍事，白屿路过书房时总会随手拢起她两侧发丝，挽成松松的半扎发用素银蔷薇簪固定。池恩通常头都不抬，任由他摆弄，顶着半扎发继续批阅公文。' },
+  { key:'chien', no:'Ⅱ', tag:'军事装束', name:'棘戎 · 戎装劲服', scene:'演武练兵 · 出征巡察', img:'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/B8HobDGV2oLFuNx8MXacAVfRnte',
+    scenes:'军队演练、演武比剑、出征巡察、边境驻防、实战训练等高强度场景，极致利落无赘饰，实用性优先。',
+    version:'短款收腰立领戎装上衣 + 高弹紧身军裤 + 中筒军靴，修身战斗廓形。短款设计最大化提升活动度，肩部拼接薄牛皮护肩；军裤高腰紧身，裤侧加固缝线；腰部叠搭双层武装带。',
+    fabric:'主色哑光墨黑，肩线裤缝压酒红明线勾勒，黑红配比约 9:1。耐磨帆布拼接哑光牛皮，肘膝部位加厚，防风防刮，经过拒水处理，轻微淋雨不会立刻渗透。',
+    match:['鞋履：黑色牛皮中筒军靴，2cm 防滑橡胶底，靴口收紧防沙石','配饰：最小号蔷薇耳钉 + 黑色牛皮表带军用怀表'],
+    egg:'标准高马尾束得紧实利落，一场演练下来发根与后颈头皮紧绷酸涩。只有白屿能精准察觉，每次演武结束都会第一时间走过来，指尖替她松开发绳，掌心顺着发缝轻轻按揉发根舒缓酸胀。' },
+  { key:'chien', no:'Ⅲ', tag:'顶级礼服', name:'鎏薇 · 盛典礼服', scene:'王室晚宴 · 册封祭祀',
+    scenes:'王室晚宴、开国庆典、家族祭祀、重大外交会晤、册封仪式等顶级正式场合，庄重华贵，仪式感拉满。',
+    version:'收腰鱼尾拖地长裙，微立领设计。上身贴合身形，膝盖处裙摆自然散开呈鱼尾状，40 公分小拖尾；原生落肩不加垫肩，保留本身直角肩线条，弱化攻击性凸显优雅。',
+    fabric:'主色正红色亮面重磅真丝，墨黑真丝衬里；裙摆金线刺绣渐变，腰侧浓金过渡到裙摆浅金。内层重磅哑光真丝，外层亮面真丝覆薄纱，金线混嵌红宝石碎钻绣满渐变蔷薇纹样。',
+    match:['鞋履：正红色缎面 5cm 高跟鞋，鞋头绣细小金蔷薇，鞋底静音处理','配饰：红宝石家族徽章 + 蔷薇金红宝石耳钉 + 细款蔷薇金手链','手持：同色系丝绸手包，大小刚好放入手帕与印章'],
+    egg:'由白屿亲手盘制精致低盘发，两侧编细鱼骨辫绕至脑后盘成圆润发髻，发间插蔷薇金缠枝簪，再别一朵清晨新摘的浅蓝无尽夏。池恩全程闭目养神任由他摆弄，等他说“好了”才抬眼看向镜中，嘴角露出极淡的笑意。' },
+  { key:'chien', no:'Ⅳ', tag:'轻公务装', name:'暗棘 · 外出常服', scene:'领地巡查 · 骑马出行',
+    scenes:'领地巡查、市集走访、贵族私访、出城短途公务、骑马出行等轻公务场景，兼顾行动便利与贵族辨识度。',
+    version:'短款收腰立领外套 + 基础衬衫 + 高腰直筒长裤，利落出行廓形。外套长度刚好盖过胯骨，偏高腰收腰优化比例；暗扣门襟线条流畅；裤脚平整收进短靴，走路骑马均无束缚。',
+    fabric:'外套主色哑光墨黑，领口门襟压酒红细滚边，黑红配比约 8:2。薄款羊毛混纺，挺括不厚重，防风性佳；内搭奶白真丝衬衫，长裤哑光西装料，垂坠抗皱适合长时间行走。',
+    match:['鞋履：黑色 2.5cm 低跟牛皮短靴，靴面极淡蔷薇压纹，鞋底偏软防滑','配饰：日常款蔷薇金耳钉 + 酒红色细款牛皮腰带','可选：远途出行搭配黑色羊毛披风，领口绣细金蔷薇纹'],
+    egg:'出门前由白屿替她扎一束低马尾，位置在后颈正中，既不被风吹乱又不会紧绷头皮。他总爱顺手从左侧鬓角编一条细麻花辫绕进马尾，再系一截酒红色丝带到发尾收尾。池恩途中摸到发尾的丝带，嘴角会不自觉软下来。' },
+  { key:'chien', no:'Ⅴ', tag:'居家便服', name:'雾薇 · 私邸常服', scene:'庄园休憩 · 独处时光',
+    scenes:'庄园内非公务时段穿着，书房独处、日常用餐、午后休憩、与白屿相处等私密场景，是最松弛不设防的状态。',
+    version:'宽松立领衬衫 + 高腰垂感阔腿裤两件套，外搭薄款针织开衫。衬衫偏宽松，领口自然解开两颗扣，袖口可挽至小臂；阔腿裤半松紧高腰，免去皮带束缚，裤腿垂顺至脚踝。',
+    fabric:'主色雾炭灰色，极淡同色系蔷薇暗纹，侧光下才隐约浮现。磨毛棉混真丝，亲肤柔软带细微绒感，温润不凉又足够挺括；针织开衫为同色系羊毛混纺，触感软糯保暖。',
+    match:['鞋履：软底羊皮便鞋，鞋底极薄走路几乎无声','配饰：仅保留一枚小巧蔷薇耳钉，天凉外搭同色系针织开衫','随身：口袋常揣便携书签与细发绳，偶尔放一小块点心'],
+    egg:'是白屿“摆弄头发”的专属主场。池恩大多随性披发，白屿总爱凑过来，拿丝带或随手摘的小花变着花样做造型——耳侧编鱼骨辫、松松挽低丸子头，甚至编满头细辫再拆开弄出自然微卷。池恩只顾着看书，全程头都不抬，任由他折腾。' },
+  { key:'baiyu', no:'Ⅰ', tag:'日常常服', name:'云栖 · 庄园轻洋装', scene:'花房打理 · 下午茶闲谈',
+    scenes:'庄园内散步、花房打理、日常画符、陪同池恩处理庶务、下午茶闲谈，平衡松弛与得体。',
+    version:'高腰收腰 A 字中长裙，裙长落在小腿中部最纤细位置。斜交领设计可通过暗扣调节深度，七分袖恰好覆盖小臂，裙摆两侧小开叉，剪裁宽松有度不贴身紧绷。',
+    fabric:'主色月白揉浅青低饱和冷调，哑光处理不反光刺眼。高支柔光棉麻混纺，砂洗软化，触感柔软不扎肤；织法紧密物理防晒优秀，透气不闷汗，抗皱性好打理成本低。',
+    match:['鞋履：米白色软底小皮鞋，平底轻盈无声，鞋头针尖大小云纹暗绣','配饰：浅茶色圆框护目镜 + 玉珠耳钉 + 素面绣花香囊','随身：袖口内侧藏细发绳，口袋常揣几粒花种'],
+    egg:'标志性短发 + 脑后细发辫，碎刘海自然垂落。陪池恩处理公文时蜷在软榻上画符，午后阳光照进来发丝滑到眼前。池恩总会停下笔，伸手帮她把碎发别到耳后，指尖蹭过她微凉的耳尖，她就晃一晃脑后的小发辫，弯起眼睛露出梨涡。' },
+  { key:'baiyu', no:'Ⅱ', tag:'宴会礼服', name:'霁月 · 宴会礼装', scene:'贵族晚宴 · 官方接见',
+    scenes:'公国贵族宴会、官方接见、家族庆典等正式社交场合，陪同池恩出席公开活动时穿着，端庄清雅有分寸。',
+    version:'欧式高收腰落地小拖尾礼服裙，胸下两指高腰线优化比例，大 A 字裙摆自然铺开，30 公分小拖尾。内层同色吊带衬裙，外层罩七分广袖薄纱开衫，对襟自然敞开，中式叠穿层次感。',
+    fabric:'主色冷调烟月白，腰际向下晕染极淡青灰渐变，过渡自然。内层重磅哑光真丝，垂坠感强不反光；外层柔光乔其纱，半透朦胧质感过滤强光、保护手臂，自带飘逸氛围感。',
+    match:['鞋履：奶白色缎面 3cm 低跟小高跟鞋，鞋头绣极小玫瑰暗纹','配饰：细金属框浅茶色平光镜 + 白玉水滴耳坠 + 银质流云胸针','手持：素面真丝团扇，扇面绣淡色流云纹，防晒又雅致'],
+    egg:'脑后小发辫编得更紧实，两侧长发编细辫绕到脑后固定成半扎发，发间别一朵白色无尽夏。出席前池恩帮她别好耳坠、整理腰链。她总忍不住偷偷扯裙摆，池恩会轻轻按住她的手低声提醒坐端正，她鼓一下腮帮子乖乖坐好，眼尾却藏着笑意。' },
+  { key:'baiyu', no:'Ⅲ', tag:'居家便服', name:'闲花 · 茶歇洋裙', scene:'深夜画符 · 私密独处',
+    scenes:'室内休憩、花房闲坐、深夜画符、与池恩独处等私密场景，主打极致柔软松弛，最自在无防备的装束。',
+    version:'宽松直筒茶歇裙，裙长至膝盖上方两指，参考中式中衣松弛感改良。宽交领可随意拉成斜襟或敞成小 V 领，宽袖管可挽至手肘，无强制收腰，盘腿坐、侧躺都无牵绊。',
+    fabric:'主色奶白混浅灰冷调柔色，色温柔和不晃眼，暖光下也不刺激眼睛。多次水洗天丝棉，触感软糯亲肤如云朵；透气性极佳，边缘磨毛处理，不摩擦脆弱肌肤泛红。',
+    match:['鞋履：米白色软布平底拖鞋，鞋底柔软有厚度，走路完全无声','配饰：摘掉护目镜与耳钉，只戴一个简单圆条玉镯，中州旧物','随身：口袋永远揣着几根细发绳与一小块擦拭符笔的软绒布'],
+    egg:'发型完全散乱，小发辫松了大半，碎发随意垂在脸颊颈侧，软乎乎的。深夜池恩处理完公文回房，总能看见她窝在软榻上画符，头发乱蓬蓬领口也歪着。池恩会坐过去帮她重新编好小发辫，指尖蹭过微凉的后颈，她就往后靠一靠，窝进池恩怀里像只粘人的小猫。' },
+  { key:'baiyu', no:'Ⅳ', tag:'户外出行', name:'清野 · 巡行外出装', scene:'郊外采风 · 领地巡察',
+    scenes:'陪同池恩巡察庄园领地、户外短途出行、花房长时间劳作、慢行骑马、郊外采风，高防晒强行动力。',
+    version:'欧式修身收腰中长裙，裙长至小腿中下三分之一，直身微 A 摆利落不拖沓。立领斜襟排布玉石暗扣，扣合严实护颈胸；长袖隐形袢带可挽至小臂固定；裙摆侧裙可扣起两寸露出内层衬裤。',
+    fabric:'主色冷调雾灰蓝，低饱和莫兰迪色调，不吸光不反光，低调耐脏。高支密织棉麻混纺，柔光防泼溅工艺处理，密度高物理防晒优异，防风耐刮不易勾丝，轻微沾水不渗透。',
+    match:['鞋履：雾灰蓝色哑光短筒低跟皮靴，防滑鞋底，鞋帮高至脚踝上方','配饰：汉元素宽檐帷帽 + 夹片式护目镜 + 玉珠耳钉 + 护身玉符','随身：腰封侧后方挂小巧皮质水囊，方便户外补水'],
+    egg:'小发辫编得整齐利落，碎发都用发夹固定，避免风吹糊脸。骑马时她坐在池恩身前，小发辫轻轻蹭过对方下巴。休息时池恩先帮她摘下帷帽，理开压乱的碎发再递水。她会摘一朵路边淡蓝小野花，踮脚别在池恩的高马尾上，然后笑着跑开。' }
+];
+
+var CHATS = {
+  '花房的白蔷薇':[
+    {who:'chien', t:'今天的白蔷薇开得比昨天更盛了。'},
+    {who:'baiyu', t:'我刚进公爵府就闻到香味了，你又在花房待了一上午？'},
+    {who:'chien', t:'……有几枝要修剪，不然会抢养分。'},
+    {who:'baiyu', t:'难怪你指尖都沾着花汁。我带了南疆的花肥，据说能让花期再延半个月。'},
+    {who:'chien', t:'……放那边桌上吧。谢了。'}
+  ],
+  '蜂蜜甜点':[
+    {who:'baiyu', t:'我惦记了一整年的蜂蜜凉糕，今年厨房还做吗？'},
+    {who:'chien', t:'厨房今早刚蒸好，你鼻子倒是灵。'},
+    {who:'baiyu', t:'那当然，整个公国就你家厨房做的蜂蜜糕最地道。'},
+    {who:'chien', t:'（侧过脸）想吃就去厨房拿，别在这说废话。'},
+    {who:'baiyu', t:'哈哈，一起去？我顺便给你讲南边甜点的做法。'}
+  ],
+  '游历见闻':[
+    {who:'baiyu', t:'这次往西走，见了整片的沙漠蔷薇，和你花房的完全不一样。'},
+    {who:'chien', t:'沙漠里也能长蔷薇？'},
+    {who:'baiyu', t:'能啊，花瓣更厚，颜色也深。我带了种子回来，下次种给你看。'},
+    {who:'chien', t:'……嗯，我记着。你还遇到什么了？'},
+    {who:'baiyu', t:'遇到了游牧的商队，他们唱的歌调子特别有意思，我哼给你听？'}
+  ],
+  '军中趣事':[
+    {who:'baiyu', t:'听说前几天演武，你把副将都打服了？'},
+    {who:'chien', t:'是他自己要领教，输了也正常。'},
+    {who:'baiyu', t:'军团里都在传，咱们公爵看着瘦，下手可一点不含糊。'},
+    {who:'chien', t:'（皱眉）军中闲话怎么也传到你耳朵里了。'},
+    {who:'baiyu', t:'我刚回来就听卫兵说的啊。哎，你的霜薇剑最近还常练吗？'}
+  ],
+  '春日午后':[
+    {who:'chien', t:'阳光这么好，你不出去走走？'},
+    {who:'baiyu', t:'在花房里坐着就很好，有花有茶，还有人陪。'},
+    {who:'chien', t:'（低头翻书）谁陪你了，我在看花艺谱。'},
+    {who:'baiyu', t:'好好好，是我陪着公爵大人。你看你的，我不说话。'},
+    {who:'chien', t:'……也不是不能说话。'}
+  ]
+};
+
+/* ================= 滚动渐显 ================= */
+window.__reveal = function(){
+  var vh = window.innerHeight || 700;
+  var list = document.querySelectorAll('.reveal:not(.in)');
+  for(var i = 0; i < list.length; i++){
+    var r = list[i].getBoundingClientRect();
+    if(r.top < vh * 0.94 && r.bottom > -40){ list[i].classList.add('in'); }
+  }
+};
+(function(){
+  var ticking = false;
+  function onScroll(){
+    if(ticking) return;
+    ticking = true;
+    requestAnimationFrame(function(){ window.__reveal(); ticking = false; });
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  window.addEventListener('resize', onScroll);
+  window.addEventListener('load', window.__reveal);
+  window.__reveal();
+  setTimeout(window.__reveal, 300);
+  setTimeout(window.__reveal, 1200);
+})();
+
+/* ================= 弹窗 ================= */
+var modal = document.getElementById('modal');
+var mpKicker = document.getElementById('mpKicker');
+var mpTitle = document.getElementById('mpTitle');
+var mpSub = document.getElementById('mpSub');
+var mpBody = document.getElementById('mpBody');
+
+function openModal(data){
+  mpKicker.textContent = data.kicker || '';
+  mpTitle.textContent = data.title || '';
+  mpSub.textContent = data.sub || '';
+  mpSub.style.display = data.sub ? 'block' : 'none';
+  mpBody.innerHTML = data.html || '';
+  modal.classList.add('on');
+  document.body.style.overflow = 'hidden';
+  modal.querySelector('.modal-paper').scrollTop = 0;
+}
+function closeModal(){
+  modal.classList.remove('on');
+  document.body.style.overflow = '';
+}
+document.getElementById('modalClose').addEventListener('click', closeModal);
+modal.addEventListener('click', function(e){ if(e.target === modal) closeModal(); });
+document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeModal(); });
+
+/* ================= 背景音乐 ================= */
+(function(){
+  var btn = document.getElementById('bgmBtn');
+  var audio = document.getElementById('bgm');
+  if(!btn || !audio) return;
+  btn.addEventListener('click', function(){
+    if(audio.paused){
+      audio.play().then(function(){ btn.classList.add('on'); }).catch(function(){});
+    } else {
+      audio.pause();
+      btn.classList.remove('on');
+    }
+  });
+})();
+
+/* ================= 人物切换 ================= */
+document.querySelectorAll('.chr-tab').forEach(function(tab){
+  tab.addEventListener('click', function(){
+    var key = tab.dataset.chr;
+    document.querySelectorAll('.chr-tab').forEach(function(t){ t.classList.toggle('on', t === tab); });
+    document.querySelectorAll('.chr-panel').forEach(function(p){
+      p.classList.toggle('on', p.id === 'panel-' + key);
+    });
+  });
+});
+
+/* ================= 世界观 ================= */
+(function(){
+  var box = document.getElementById('worldGroups');
+  var html = '';
+  WORLD_GROUPS.forEach(function(g){
+    html += '<div class="world-group reveal">'
+      + '<div class="wg-head"><span class="wg-no">' + g.no + '</span><span class="wg-name">' + g.name + '</span><i></i><span class="wg-count">' + g.items.length + ' 则</span></div>'
+      + '<div class="wg-chips">';
+    g.items.forEach(function(it){
+      html += '<button class="chip" data-k="' + it.k + '">' + it.k + '</button>';
+    });
+    html += '</div></div>';
+  });
+  box.innerHTML = html;
+
+  box.querySelectorAll('.chip').forEach(function(chip){
+    chip.addEventListener('click', function(){
+      var k = chip.dataset.k, found = null, group = null;
+      WORLD_GROUPS.forEach(function(g){
+        g.items.forEach(function(it){ if(it.k === k){ found = it; group = g; } });
+      });
+      if(!found) return;
+      openModal({
+        kicker: 'CODEX · ' + group.en,
+        title: found.k,
+        sub: group.no + ' · ' + group.name,
+        html: '<h5>释义</h5><p>' + found.d + '</p>'
+      });
+    });
+  });
+  // 新加入的 reveal 元素需要补一次检查
+  window.__reveal();
+})();
+
+/* ================= 服设 ================= */
+(function(){
+  function card(o, i){
+    var inner = o.img
+      ? '<div class="of-img"><img src="' + o.img + '" alt="' + o.name + '"></div>'
+      : '<div class="of-plate"><span class="of-plate-name">' + o.name.split(' · ')[0] + '</span><span class="of-plate-mark">❖</span></div>';
+    return '<article class="of-card reveal" data-i="' + i + '">'
+      + inner
+      + '<span class="of-no">' + o.no + '</span>'
+      + '<div class="of-body"><span class="of-tag">' + o.tag + '</span>'
+      + '<h3 class="of-name">' + o.name + '</h3>'
+      + '<span class="of-scene">' + o.scene + '</span></div></article>';
+  }
+  var chien = [], baiyu = [];
+  OUTFITS.forEach(function(o, i){
+    if(o.key === 'chien') chien.push(card(o, i)); else baiyu.push(card(o, i));
+  });
+  document.getElementById('ofChien').innerHTML = chien.join('');
+  document.getElementById('ofBaiyu').innerHTML = baiyu.join('');
+
+  var io3 = null;
+  window.__reveal();
+
+  document.querySelectorAll('.of-card').forEach(function(c){
+    c.addEventListener('click', function(){
+      var o = OUTFITS[+c.dataset.i];
+      var html = '<h5>场景定位</h5><p>' + o.scenes + '</p>'
+        + '<h5>版型设计</h5><p>' + o.version + '</p>'
+        + '<h5>色彩与面料</h5><p>' + o.fabric + '</p>'
+        + '<h5>完整搭配</h5><ul>' + o.match.map(function(m){ return '<li>' + m + '</li>'; }).join('') + '</ul>';
+      if(o.egg){
+        html += '<div class="mp-egg"><h5>互动彩蛋</h5><p>' + o.egg + '</p></div>';
+      }
+      openModal({
+        kicker: 'WARDROBE · 第 ' + o.no + ' 套',
+        title: o.name,
+        sub: o.tag + ' · ' + o.scene,
+        html: html
+      });
+    });
+  });
+})();
+
+/* ================= 故事集 ================= */
+(function(){
+  var listBox = document.getElementById('storyList');
+  var body = document.getElementById('readerBody');
+  var titleEl = document.getElementById('readerTitle');
+  var kindEl = document.getElementById('readerKind');
+  var lenEl = document.getElementById('readerLen');
+  var idxEl = document.getElementById('readerIndex');
+  var pageEl = document.getElementById('readerPage');
+  var prevBtn = document.getElementById('prevBtn');
+  var nextBtn = document.getElementById('nextBtn');
+  var cur = 0;
+
+  var KIND = { main:'主线剧情', daily:'日常小剧场', extra:'番外随笔' };
+
+  STORY.forEach(function(s, i){
+    var total = s.paras.join('').length;
+    var b = document.createElement('button');
+    b.className = 'story-item-btn' + (i === 0 ? ' on' : '');
+    b.innerHTML = '<span class="si-no">CH.' + String(i + 1).padStart(2, '0') + '</span>'
+      + '<span class="si-title">' + s.title + '</span>'
+      + '<span class="si-meta">' + (KIND[s.tag] || '正文') + ' · ' + total + ' 字</span>';
+    b.addEventListener('click', function(){ render(i); });
+    listBox.appendChild(b);
+  });
+
+  function render(i, jump){
+    cur = i;
+    var s = STORY[i];
+    var total = s.paras.join('').length;
+    kindEl.textContent = KIND[s.tag] || '正文';
+    titleEl.textContent = s.title;
+    lenEl.textContent = '全文 ' + total + ' 字';
+    idxEl.textContent = 'CH.' + String(i + 1).padStart(2, '0');
+    body.innerHTML = s.paras.map(function(p){ return '<p>' + p + '</p>'; }).join('');
+    pageEl.textContent = (i + 1) + ' / ' + STORY.length;
+    prevBtn.disabled = i === 0;
+    nextBtn.disabled = i === STORY.length - 1;
+    document.querySelectorAll('.story-item-btn').forEach(function(b, k){
+      b.classList.toggle('on', k === i);
+    });
+    if(jump !== false){
+      document.querySelector('.reader').scrollIntoView({behavior:'smooth', block:'center'});
+    }
+  }
+
+  prevBtn.addEventListener('click', function(){ if(cur > 0) render(cur - 1); });
+  nextBtn.addEventListener('click', function(){ if(cur < STORY.length - 1) render(cur + 1); });
+
+  render(0, false);
+})();
+
+/* ================= 对话 ================= */
+(function(){
+  var win = document.getElementById('chatWindow');
+  var topics = document.getElementById('chatTopics');
+  var timers = [];
+
+  Object.keys(CHATS).forEach(function(name){
+    var b = document.createElement('button');
+    b.className = 'topic';
+    b.textContent = name;
+    b.addEventListener('click', function(){ play(name); });
+    topics.appendChild(b);
+  });
+
+  function play(name){
+    timers.forEach(clearTimeout); timers = [];
+    win.innerHTML = '<div class="msg-sys">—— 话题：' + name + ' ——</div>';
+    CHATS[name].forEach(function(m, i){
+      timers.push(setTimeout(function(){
+        var d = document.createElement('div');
+        d.className = 'msg ' + (m.who === 'chien' ? 'left' : 'right');
+        var ava = m.who === 'chien'
+          ? '<div class="msg-ava pink">蔷</div>'
+          : '<div class="msg-ava blue">符</div>';
+        var bubble = '<div class="msg-bubble"><span>' + m.t + '</span></div>';
+        d.innerHTML = m.who === 'chien' ? ava + bubble : bubble + ava;
+        win.appendChild(d);
+        win.scrollTop = win.scrollHeight;
+      }, 420 * i));
+    });
+  }
+})();
+</script>
+</body>
+</html>
